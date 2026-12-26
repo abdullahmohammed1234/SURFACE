@@ -378,7 +378,6 @@ export function LandingPage() {
             <a href="#/terms" className="hover:text-foreground">Terms of Service</a>
             <a href="#/signin" className="hover:text-foreground">Sign In</a>
             <a href="#/signin?mode=register" className="hover:text-foreground">Get Started</a>
-            <a href="#/design" className="hover:text-foreground">Design system</a>
           </nav>
         </div>
         <p className="mt-6 text-[11px] leading-relaxed text-subtle">

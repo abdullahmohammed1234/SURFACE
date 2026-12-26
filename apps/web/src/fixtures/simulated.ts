@@ -1,5 +1,5 @@
 /**
- * SIMULATED demo fixtures for the design system page ONLY.
+ * SIMULATED demo fixtures for component tests ONLY.
  *
  * These objects are hand-written examples. They are not collected from a real
  * target, not stored in the database, and every component that renders them

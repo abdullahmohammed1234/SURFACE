@@ -8,7 +8,6 @@ import {
   Layers,
   LogOut,
   Network,
-  Palette,
   ScanSearch,
   ShieldAlert,
   SquareTerminal,
@@ -29,8 +28,7 @@ export type PageId =
   | 'remediation'
   | 'whatif'
   | 'graph'
-  | 'reports'
-  | 'design';
+  | 'reports';
 
 const NAV_ITEMS: Array<{ id: PageId; label: string; short: string; description: string; group: 'command' | 'engines' | 'intelligence' | 'remediate' | 'tools'; Icon: typeof SquareTerminal }> = [
   { id: 'overview', label: 'Command Center', short: 'Command', description: 'What is exposed, what matters most and what to do next across all four engines', group: 'command', Icon: SquareTerminal },
@@ -44,7 +42,6 @@ const NAV_ITEMS: Array<{ id: PageId; label: string; short: string; description: 
   { id: 'remediation', label: 'Remediation', short: 'Remediation', description: 'Unified remediation queue, notes and audit history', group: 'remediate', Icon: Wrench },
   { id: 'whatif', label: 'What-If Studio', short: 'What-If', description: 'Read-only multi-action remediation simulation', group: 'remediate', Icon: FlaskConical },
   { id: 'reports', label: 'Reports', short: 'Reports', description: 'Executive exposure report with coverage, provenance and limitations', group: 'tools', Icon: FileText },
-  { id: 'design', label: 'Design system', short: 'Design', description: 'SURFACE visual language and reusable components', group: 'tools', Icon: Palette },
 ];
 
 export interface AppShellUser {

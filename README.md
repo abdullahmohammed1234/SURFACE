@@ -20,7 +20,7 @@ P5 turns the four engines into one cohesive product. The public landing page (`#
 - **Executive Intelligence Report** (`#/reports`): preserves the existing 10-section server report, adds a live cross-engine intelligence section, and provides print/Save PDF through print CSS.
 - **Remediation Command Center** (`#/remediation`): unified filterable/sortable/groupable queue, finding detail, existing status transitions, notes, audit history, role restrictions and existing ATTACKMAP reconciliation. APIs: `GET /api/v1/remediation/queue`, `GET /api/v1/findings/:id/remediation`, `POST /api/v1/findings/:id/remediation/notes`; triage accepts an optional note. Migration 6 adds `finding_remediation_notes`.
 - **What-If Studio** (`#/whatif`): add multiple supported read-only remediation actions, compare before/after risk, affected findings/assets/paths and explanations, remove/reset. Session-scoped and clearly simulated; it never mutates persisted findings, assets, evidence or reconciliation. API: `POST /api/v1/what-if/studio`.
-- **Design system**: graphite/stone surfaces with a burnt orange/vermilion accent, locally bundled IBM Plex Serif/Sans/Mono, compact grouped top navigation, responsive mobile navigation, focus states and reduced-motion support.
+- **Visual design**: graphite/stone surfaces with a burnt orange/vermilion accent, locally bundled IBM Plex Serif/Sans/Mono, compact grouped top navigation, responsive mobile navigation, focus states and reduced-motion support.
 
 See [docs/P5_SUBMISSION.md](docs/P5_SUBMISSION.md) for the competition package, demo script, known limitations and screenshot checklist. The final genuine screenshot set and visual QA record are in [artifacts/p5-final/visual-qa.md](artifacts/p5-final/visual-qa.md) and `artifacts/p5-final/screenshots/`. The fictional sample demo on the landing page is isolated from organization data and never calls authenticated APIs.
 
@@ -59,7 +59,7 @@ See [docs/P5_SUBMISSION.md](docs/P5_SUBMISSION.md) for the competition package, 
 - **Reports page** — renders the server-side report document: executive summary, scan/import coverage (failed and incomplete runs stay visible), severity and risk distributions, top exposures, affected assets, evidence provenance, remediation recommendations, scoring methodology with algorithm version and weights, and known limitations. JSON and Markdown downloads use the same document.
 - **Security hardening** — API CSP (`default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`), conditional HSTS, general API rate limit (default 1200/min) and upload rate limit (default 60/10 min), `.csv`/`text/csv` upload policy, safe external URL rendering, and `npm audit` clean (0 vulnerabilities at delivery).
 
-P1 functionality remains: VULNTRACE end to end (npm manifests → OSV.dev → findings, evidence, dependency relationships, chains), triage, what-if remediation, Overview metrics and the Design system page.
+P1 functionality remains: VULNTRACE end to end (npm manifests → OSV.dev → findings, evidence, dependency relationships, chains), triage, what-if remediation and Overview metrics.
 
 ## Repository layout
 
@@ -85,8 +85,8 @@ surface/
 │     └─ src/
 │        ├─ components/ui/     Buttons, inputs, cards, dialog, states, skeleton
 │        ├─ components/domain/ Severity, verification, finding card/detail, evidence, risk panel, graphs, shell, dialogs
-│        ├─ fixtures/          Clearly labeled simulated fixtures (design page only)
-│        ├─ pages/             Overview, VULNTRACE, PRIVILEGE, ATTACKMAP, GHOSTPRINT, Exposure Center, Intelligence Graph, Reports, Design system
+│        ├─ fixtures/          Clearly labeled simulated fixtures (component tests only)
+│        ├─ pages/             Command Center, VULNTRACE, PRIVILEGE, ATTACKMAP, GHOSTPRINT, Exposure Center, Intelligence Graph, Narratives, Remediation, What-If Studio, Reports
 │        └─ lib/               API client, types, utilities, safe external URL helper
 ├─ packages/
 │  └─ shared/                  @surface/shared: domain model, contracts, scoring, breakdown, reporting
@@ -198,7 +198,7 @@ All routes are under `/api/v1`. Unless marked public, routes require a session c
 | --- | --- | --- |
 | Shared | `npm test` | Domain keys, dedup/correlation, scoring determinism, confidence separation, asset/chain scoring, correlation collapse, what-if, risk calculation breakdown, P2/P3 report fields/sections, AI grounding |
 | API | `npm test` | Lockfile/manifest parsing, OSV client, CVSS normalization, Intelligence Core ingest and dedup, migrations (P0 → P1 → P2 → P3 → P4), risk transparency and asset context recalculation, PRIVILEGE parser/normalization/rules/provenance/API journey/stale resolution, ATTACKMAP parser/CSV/path algorithm (depth, cycles, dedup, limits, performance)/cross-engine evidence/what-if immutability/reports/authorization, GHOSTPRINT parser/CSV/domain normalization/spoof and duplicate rejection/limits/PII masking/ruleset metadata/API journey/repeated-import lifecycle/transaction rollback/cross-engine exact mapping/isolation/what-if immutability/report JSON and Markdown, cross-engine graph/reports/unified priorities, security (CSP, HSTS, rate limits, upload policy, cross-org isolation, viewer role). Live OSV test skipped unless `RUN_LIVE_OSV=1` |
-| Web | `npm test` | Design-system components, risk breakdown and previous-score comparison, safe external URLs, PRIVILEGE finding presentation, asset context dialog save flow |
+| Web | `npm test` | Shared UI components, risk breakdown and previous-score comparison, safe external URLs, PRIVILEGE finding presentation, asset context dialog save flow |
 | E2E | `npm run test:e2e` | Playwright: smoke checks, the P1 VULNTRACE journey, P2 PRIVILEGE + unified exposure + asset context + reports + graph journey, cross-engine journey, the P3 ATTACKMAP journey (VULNTRACE + PRIVILEGE → model import → potential paths → evidence → what-if → reports → graph), the P4 GHOSTPRINT journey (register → preview/confirm fictional observations → partial coverage → findings and masked evidence → mapped asset and graph overlap → Exposure Center → reports), CSV/re-import validation, and 390×844 mobile passes, against a local mock OSV server. Screenshots are written to `docs/screenshots/` |
 
 Delivery counts are recorded in the P2 report; counts change as tests are added.

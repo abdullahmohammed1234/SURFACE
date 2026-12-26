@@ -24,22 +24,18 @@ test.describe('SURFACE smoke', () => {
     await expect(page.getByRole('heading', { name: 'Terms of Service' })).toBeVisible();
   });
 
-  test('design system page renders components with simulated data labelled after sign-in', async ({ page }) => {
+  test('removed design route opens the Command Center and has no Design system tab', async ({ page }) => {
     await page.goto('/#/design');
     await expect(page.getByText('Sign in to your workspace')).toBeVisible({ timeout: 10_000 });
     await page.getByRole('button', { name: 'Create a workspace' }).click();
-    await page.getByLabel('Your name').fill('Playwright Designer');
-    await page.getByLabel('Organization name').fill('E2E Design Workspace');
-    await page.getByLabel('Email').fill(`e2e.design.${Date.now()}@example.com`);
+    await page.getByLabel('Your name').fill('Playwright Analyst');
+    await page.getByLabel('Organization name').fill('E2E Removed Route Workspace');
+    await page.getByLabel('Email').fill(`e2e.removed.${Date.now()}@example.com`);
     await page.getByLabel('Password').fill('e2e password is long enough');
     await page.getByRole('button', { name: 'Create workspace' }).click();
-    await expect(page.getByText('Component showcase')).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByText('Simulated graph')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Severity indicators' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Open dialog' })).toBeVisible();
-    await page.getByRole('button', { name: 'Open dialog' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByText('Rebuild exposure chains')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Command Center' })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText('Component showcase')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Design system' })).toHaveCount(0);
   });
 
   test('exposure center asks for sign-in, registers a workspace and shows an honest empty state', async ({ page }) => {

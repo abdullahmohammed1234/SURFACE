@@ -8,7 +8,7 @@ SURFACE is a **modular monolith**. One API process serves the web application, o
 ┌──────────────────────────────────────────────────────────────────────────┐
 │  Web app (React 19, Vite, Tailwind 4, shadcn-style UI)                   │
 │  Overview · VULNTRACE · PRIVILEGE · ATTACKMAP · Exposure Center ·        │
-│  Intelligence Graph · Reports · Design system; lazy routes + Cytoscape  │
+│  Intelligence Graph · Reports; lazy routes + Cytoscape                  │
 └───────────────────────────────┬──────────────────────────────────────────┘
                                 │ /api/v1 (JSON, session cookie)
 ┌───────────────────────────────▼──────────────────────────────────────────┐
@@ -80,13 +80,13 @@ Controllers stay thin: parse input with Zod, call a service or repository with t
 - Vite + React 19 + Tailwind CSS 4.
 - shadcn/ui-style components in `src/components/ui` (Radix primitives only for Dialog and Slot).
 - Domain components in `src/components/domain`: severity badge, verification/status indicators, confidence meter, finding card, finding detail drawer (risk details, triage, remediation, what-if, evidence, PRIVILEGE rule facts, ATTACKMAP path transitions/provenance, asset context card), evidence panel, risk panel (breakdown, previous score), asset context dialog, dependency graph, graph container (service/role/permission colors, selection, legend), auth panel, app shell.
-- Pages: **Overview**, **VULNTRACE** (inventory, dependency graph tab, findings), **PRIVILEGE** (import, history, import detail, access model, findings, rules), **ATTACKMAP** (import, coverage, history, lazy infrastructure map with filters and node detail, ranked potential paths, path detail with transitions/provenance/evidence and remediation simulation, what-if comparison, rules and limits, stored path finding drawer), **Exposure Center** (ranked list, search, engine filter, asset grouping, asset context dialog, detail drawer, exports), **Intelligence Graph** (entities, relationships, engine/entity-type/relationship-type/evidence-status filters, selected entity, cross-engine entities), **Reports** (full report sections including infrastructure, potential paths and optional simulation, JSON and Markdown downloads), **Design system** (component showcase with labeled simulated fixtures only).
-- Route-level code splitting: every page is lazy-loaded. Cytoscape lives in lazy chunks (`graph-container`, `dependency-graph`, `graph`, design system) and is not part of the initial dashboard bundle.
+- Pages: **Overview**, **VULNTRACE** (inventory, dependency graph tab, findings), **PRIVILEGE** (import, history, import detail, access model, findings, rules), **ATTACKMAP** (import, coverage, history, lazy infrastructure map with filters and node detail, ranked potential paths, path detail with transitions/provenance/evidence and remediation simulation, what-if comparison, rules and limits, stored path finding drawer), **Exposure Center** (ranked list, search, engine filter, asset grouping, asset context dialog, detail drawer, exports), **Intelligence Graph** (entities, relationships, engine/entity-type/relationship-type/evidence-status filters, selected entity, cross-engine entities), **Reports** (full report sections including infrastructure, potential paths and optional simulation, JSON and Markdown downloads).
+- Route-level code splitting: every page is lazy-loaded. Cytoscape lives in lazy chunks (`graph-container`, `dependency-graph`, `graph`) and is not part of the initial dashboard bundle.
 - One tiny API client in `src/lib/api.ts`. All data comes from the API. The web app never computes risk; it only renders the server assessment and derives a display breakdown with `buildRiskBreakdown` from stored factors. `src/lib/url.ts` (`safeExternalUrl`) allows only `https:` links.
 
 ### Bundle layout (production build)
 
-The initial entry chunk contains only the shell, auth and shared UI. Pages and heavy parts (`vulntrace`, `privilege`, `attackmap`, `ghostprint`, `exposure`, `graph`, `reports`, `design-system`, `finding-detail`, `finding-card`, `risk-panel`, `graph-container`, `dependency-graph`, `cytoscape.esm`) are emitted as separate lazy chunks; the ATTACKMAP graph container is loaded lazily inside the ATTACKMAP page. Measure the current sizes with `npm run build`; chunk names are hashed.
+The initial entry chunk contains only the shell, auth and shared UI. Pages and heavy parts (`vulntrace`, `privilege`, `attackmap`, `ghostprint`, `exposure`, `graph`, `reports`, `finding-detail`, `finding-card`, `risk-panel`, `graph-container`, `dependency-graph`, `cytoscape.esm`) are emitted as separate lazy chunks; the ATTACKMAP graph container is loaded lazily inside the ATTACKMAP page. Measure the current sizes with `npm run build`; chunk names are hashed.
 
 ## 3. Request lifecycle
 

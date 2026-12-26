@@ -22,7 +22,6 @@ const NarrativesPage = lazy(() => import('@/pages/narratives').then((module) => 
 const RemediationPage = lazy(() => import('@/pages/remediation').then((module) => ({ default: module.RemediationPage })));
 const WhatIfPage = lazy(() => import('@/pages/whatif').then((module) => ({ default: module.WhatIfPage })));
 const ReportsPage = lazy(() => import('@/pages/reports').then((module) => ({ default: module.ReportsPage })));
-const DesignSystemPage = lazy(() => import('@/pages/design-system').then((module) => ({ default: module.DesignSystemPage })));
 
 type Route =
   | { kind: 'landing' }
@@ -54,7 +53,6 @@ function routeFromHash(): Route {
   if (path === 'remediation') return { kind: 'app', page: 'remediation', findingId: null };
   if (path === 'whatif') return { kind: 'app', page: 'whatif', findingId: null };
   if (path === 'reports') return { kind: 'app', page: 'reports', findingId: null };
-  if (path === 'design') return { kind: 'app', page: 'design', findingId: null };
   return { kind: 'app', page: 'overview', findingId: null };
 }
 
@@ -261,7 +259,6 @@ export function App() {
             {page === 'remediation' ? <RemediationPage /> : null}
             {page === 'whatif' ? <WhatIfPage /> : null}
             {page === 'reports' ? <ReportsPage /> : null}
-            {page === 'design' ? <DesignSystemPage /> : null}
           </motion.div>
         </AnimatePresence>
       </Suspense>

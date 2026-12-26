@@ -1,6 +1,6 @@
 # SURFACE — Design System
 
-Tokens live in `apps/web/src/index.css`. Components live in `apps/web/src/components/ui` (primitives) and `apps/web/src/components/domain` (security-specific). The running app shows every component at `/#/design`.
+Tokens live in `apps/web/src/index.css`. Components live in `apps/web/src/components/ui` (primitives) and `apps/web/src/components/domain` (security-specific). Components are exercised by the web test suite.
 
 ## 1. Direction
 
@@ -50,7 +50,7 @@ Soft variants (`--danger-soft`, `--warning-soft`, `--info-soft`, `--success-soft
 | Low | Cyan | Circle alert | 18 |
 | Info | Graphite | Info | 6 |
 
-`SeverityBadge` shows label + icon (+ an optional score prop used on the design-system page). On real findings, advisory severity and risk priority are shown as two separate chips: `SeverityBadge` (advisory severity) and a neutral `Risk <score>` chip (risk priority score). `severityAccent(severity)` returns the left-edge stripe class used by `FindingCard`. Risk bands (from the risk assessment) use the same labels and colors as severity: critical ≥ 85, high ≥ 65, medium ≥ 40, low ≥ 20, info < 20.
+`SeverityBadge` shows label + icon (+ an optional score prop used in component tests). On real findings, advisory severity and risk priority are shown as two separate chips: `SeverityBadge` (advisory severity) and a neutral `Risk <score>` chip (risk priority score). `severityAccent(severity)` returns the left-edge stripe class used by `FindingCard`. Risk bands (from the risk assessment) use the same labels and colors as severity: critical ≥ 85, high ≥ 65, medium ≥ 40, low ≥ 20, info < 20.
 
 ### Verification (certainty)
 
@@ -98,7 +98,7 @@ Open (crimson dot), Triaged (amber), In remediation (cyan), Resolved (green), Ac
 | `EvidencePanel` | Provenance list: source link, record id, SHA-256 prefix, verification, collection time. Links pass through `safeExternalUrl` (only `https:`) and open with `rel="noreferrer noopener"`. Honest empty state |
 | `RiskPanel` | Score, risk band, verification, confidence, previous-score comparison chip when present, the full factor list with formula version and the step-by-step calculation breakdown (`buildRiskBreakdown`) |
 | `AssetContextDialog` | Edit criticality, environment, owner and persisted context for one asset (opened from a finding) or pick any asset first (opened from Exposure Center). Shows saved note, risk panel, assessment history and linked findings; saving recalculates and refreshes data |
-| `GraphContainer` | Cytoscape.js canvas with kind colors (service green, role purple, permission gold, package and identity tones), verification line styles, zoom/fit controls, legend, optional selection callback and optional "Simulated graph" label. Shared by Intelligence Graph, ATTACKMAP map and Design system; loaded through lazy chunks |
+| `GraphContainer` | Cytoscape.js canvas with kind colors (service green, role purple, permission gold, package and identity tones), verification line styles, zoom/fit controls, legend, optional selection callback and optional "Simulated graph" label. Shared by Intelligence Graph and ATTACKMAP map; loaded through lazy chunks |
 | `DependencyGraph` | Lazy VULNTRACE dependency graph for one scan: search, vulnerable-only and direct-only toggles, breadth-first layout, truncation banner, node detail with dependency path, evidence edge count, advisories (safe URLs), fixed versions and linked finding buttons. Clearly labeled as dependency relationships, not attack paths |
 | `AuthPanel` | Sign-in and workspace registration for the Exposure Center and VULNTRACE |
 | `AppShell` | Sidebar (desktop) / compact icon bar (mobile), page header, API status, "P3 · VULNTRACE + PRIVILEGE + ATTACKMAP" badge, eight navigation items |
@@ -112,12 +112,11 @@ Open (crimson dot), Triaged (amber), In remediation (cyan), Resolved (green), Ac
 - **Exposure Center** (`#/exposure`): ranked priority rows (risk score, risk band, engine badge, confidence, finding severity when it differs, chain/transitive/direct/correlated badges, verification, status), search, engine filter, risk/verification/status/type filters, "Group by asset" toggle, "Assets & context" dialog button, finding drawer and report export. Rows stack their score column on the right and wrap badges at 390 px without horizontal overflow.
 - **Intelligence Graph** (`#/graph`): stored entities and evidence-backed relationships, search, engine filter (VULNTRACE, PRIVILEGE, ATTACKMAP), entity type, relationship type and evidence status filters, hide-isolated toggle, selected-entity detail (verification, evidence counts, findings) and a cross-engine entities section that states a shared asset is not an attack path. ATTACKMAP potential paths are described as separate ranked paths, not exposure chains.
 - **Reports** (`#/reports`): full report view (executive summary, coverage, ATTACKMAP infrastructure inventory and coverage, potential attack paths, optional read-only simulation selector and labeled simulation section, priorities, assets, evidence, remediation, methodology, limitations) with `Download JSON` and `Download Markdown`.
-- **Design system** (`#/design`): showcase with clearly labeled simulated fixtures.
 
 ## 5. Layout
 
 - Max content width `max-w-6xl`, page padding `20px` mobile / `32px` desktop, section gap `24px` (`gap-6`).
-- Sidebar: 240 px, sticky, graphite darker than canvas (`#0a0c0f`). Active item: `surface-3` fill plus a 2 px crimson bar. Eight items: Overview, VULNTRACE, PRIVILEGE, ATTACKMAP, Exposure Center, Intelligence Graph, Reports, Design system. Mobile navigation uses a compact icon bar (`size-7` buttons, `gap-0.5`) that fits 390 px without horizontal overflow.
+- Sidebar: 240 px, sticky, graphite darker than canvas (`#0a0c0f`). Active item: `surface-3` fill plus a 2 px crimson bar. Navigation is grouped into Command, Engines, Intelligence, Remediate and Tools. Mobile navigation uses a compact icon bar (`size-7` buttons, `gap-0.5`) that fits 390 px without horizontal overflow.
 - Cards in a grid: `gap-4`; two columns from `md` for engines and finding cards, four for status tiles.
 - Radii: 6 px controls, 8 px nested blocks, 10 px cards, 14 px dialogs.
 
