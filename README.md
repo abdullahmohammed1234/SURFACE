@@ -39,8 +39,6 @@ See [docs/P5_SUBMISSION.md](docs/P5_SUBMISSION.md) for the competition package, 
 
 ## What P3 delivers
 
-## What P3 delivers
-
 - **ATTACKMAP infrastructure import** — JSON model or CSV bundle with assets, services and explicit relationships (`connects_to`, `hosts`, `depends_on`, `can_access`, `administers`, `trusts`, `exposes`) and source provenance. Strict validation with issue lists, organization-scoped identifiers, file hash and import time, documented limits and partial-coverage reporting (unresolved references and skipped relationships are listed, never guessed). Repeat imports replace the model safely and resolve stale paths/relationships. See [docs/ATTACKMAP.md](docs/ATTACKMAP.md) and the samples in `docs/examples/`.
 - **Bounded potential attack paths (`attackmap-paths-0.1`)** — deterministic BFS with depth/per-entry/total/expansion limits, cycle detection, deduplication and stable path ids. Path types: internet-exposed entry → vulnerable package, internet-exposed entry → privileged role/permission, internet-exposed entry → sensitive asset, identity → privileged resource. Every path shows ordered entities and relationships, provenance, supporting findings, missing conditions, assumptions, confidence and status (`potential`/`inferred` or `incomplete`/`hypothetical` — never `verified`).
 - **Cross-engine evidence** — exact stable-id matching to VULNTRACE assets, packages and findings (advisory ids, CVE aliases, package/affected versions, fixed versions, evidence) and PRIVILEGE identities, roles, permissions and findings. Imported `trusts` edges are declared model facts; PRIVILEGE assignments remain snapshot facts. Shared names or assets never create edges.
