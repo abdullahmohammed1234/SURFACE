@@ -1,0 +1,5 @@
+record_type,id,name,asset_type,environment,criticality,internet_exposed,owner,description,service_type,host,port,protocol,exposure,source,destination,relationship_type,provenance
+asset,web-app,Customer Portal,web_application,production,high,true,team-web,Portal,,,,,,,,,
+asset,internal-db,Payments DB,server,production,critical,false,,DB,,,,,,,,,
+service,svc-public-api,Public API,,,,,,,api,web-app,443,https,internet,,,,
+relationship,,,,,,,,,,,,,,web-app,internal-db,connects_to,Network diagram v3

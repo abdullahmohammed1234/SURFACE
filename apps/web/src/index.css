@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+/*
+ * SURFACE design tokens — Editorial Security Intelligence.
+ * Warm graphite and stone with a single burnt-vermilion accent.
+ * Typography: IBM Plex Serif (display) + IBM Plex Sans (UI) + IBM Plex Mono (data).
+ */
+:root {
+  color-scheme: dark;
+
+  --background: #11100e;
+  --foreground: #f1ece2;
+
+  --card: #181714;
+  --card-foreground: #f1ece2;
+  --surface-2: #201e1a;
+  --surface-3: #2a2721;
+
+  --muted: #1c1a17;
+  --muted-foreground: #aaa295;
+  --subtle: #7e776b;
+
+  --border: #2e2b25;
+  --border-strong: #443f36;
+
+  --primary: #e25b2f;
+  --primary-hover: #f06a3d;
+  --primary-foreground: #1c0f09;
+
+  --danger: #e05243;
+  --danger-soft: rgba(224, 82, 67, 0.14);
+  --warning: #d9a441;
+  --warning-soft: rgba(217, 164, 65, 0.14);
+  --info: #78a7b3;
+  --info-soft: rgba(120, 167, 179, 0.14);
+  --success: #82ad80;
+  --success-soft: rgba(130, 173, 128, 0.14);
+  --ring: rgba(226, 91, 47, 0.7);
+
+  --radius: 0.4rem;
+  --radius-sm: 0.25rem;
+
+  --font-display: 'IBM Plex Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-sm: var(--radius-sm);
+  --radius-xl: calc(var(--radius) + 3px);
+
+  --shadow-panel: var(--shadow-panel);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(226, 91, 47, 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* A restrained paper-grain wash for hero and panel headers. No glow or orb effects. */
+  .surface-gradient {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, transparent 55%);
+  }
+
+  .surface-grid {
+    background-image: none;
+  }
+
+  /* Editorial ruled strip used for section labels and table headers. */
+  .editorial-rule {
+    border-top: 2px solid var(--foreground);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+@keyframes surface-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 37%, var(--surface-2) 63%);
+  background-size: 200% 100%;
+  animation: surface-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print view: the report can be saved as a clean PDF from the browser. */
+@media print {
+  :root {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #171512;
+    --card: #ffffff;
+    --card-foreground: #171512;
+    --surface-2: #f5f2ec;
+    --surface-3: #ebe6dc;
+    --muted-foreground: #4b463f;
+    --subtle: #625b51;
+    --border: #d6cfc3;
+    --border-strong: #b9b0a2;
+    --primary: #a6401f;
+    --info: #2c6573;
+    --success: #33653a;
+    --warning: #7a560d;
+    --danger: #9c3126;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #171512 !important;
+  }
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}

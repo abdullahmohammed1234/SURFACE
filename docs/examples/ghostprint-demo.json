@@ -1,0 +1,185 @@
+{
+  "schema_version": "ghostprint-observations-0.1",
+  "asset_name": "Acme Fictional — Digital Exposure Demonstration (clearly fictional)",
+  "reference_date": "2026-12-20",
+  "source": "fictional demonstration dataset",
+  "collection_method": "manual_assessment",
+  "coverage": {
+    "complete": false,
+    "note": "Fictional demonstration dataset. Contains only invented values in the reserved .example domains and is not a real assessment.",
+    "domains": ["acme-fictional.example", "acme-portal.example"],
+    "methods": ["manual_assessment", "document_review", "dns_resolver", "authorized_export"]
+  },
+  "observations": [
+    {
+      "id": "gp-demo-contact-1",
+      "record_type": "public_contact",
+      "domain": "acme-fictional.example",
+      "source": "Fictional corporate website snapshot",
+      "source_url": "https://acme-fictional.example/contact",
+      "observed_at": "2026-12-18",
+      "description": "Role-based support mailbox published on the fictional contact page.",
+      "evidence": "Contact page lists 'support@acme-fictional.example' as the general support address.",
+      "metadata": { "contact_type": "role", "exposed_field": "email", "value": "support@acme-fictional.example" },
+      "confidence": 0.72,
+      "collection_method": "manual_assessment"
+    },
+    {
+      "id": "gp-demo-host-1",
+      "record_type": "internal_system_reference",
+      "domain": "acme-fictional.example",
+      "source": "Fictional public status page",
+      "source_url": "https://acme-fictional.example/status",
+      "observed_at": "2026-12-17",
+      "description": "Public status page references an internal hostname in a troubleshooting note.",
+      "evidence": "Status note mentions internal host 'build-runner-07.acme-internal.example'.",
+      "metadata": { "hostname": "build-runner-07.acme-internal.example", "reference_kind": "hostname", "referenced_in": "fictional status page" },
+      "confidence": 0.78,
+      "collection_method": "manual_assessment"
+    },
+    {
+      "id": "gp-demo-docmeta-1",
+      "record_type": "document_metadata",
+      "domain": "acme-fictional.example",
+      "source": "Fictional annual report PDF",
+      "source_url": "https://acme-fictional.example/files/annual-report.pdf",
+      "observed_at": "2026-12-15",
+      "description": "Published fictional annual report retains internal authoring metadata and an internal path.",
+      "evidence": "Document properties show software 'Office Suite X', internal path '/srv/builds/fictional-docs/' and an internal hostname.",
+      "metadata": {
+        "title": "Fictional Annual Report 2026",
+        "metadata_fields": ["creator", "software", "file_path", "internal_hostname"],
+        "contains_internal_info": true,
+        "classification": "public",
+        "internal_hostname": "docs-build.acme-internal.example",
+        "software": "Office Suite X"
+      },
+      "confidence": 0.73,
+      "collection_method": "document_review"
+    },
+    {
+      "id": "gp-demo-dns-spf",
+      "record_type": "dns_observation",
+      "domain": "acme-fictional.example",
+      "source": "Fictional authorized DNS review",
+      "observed_at": "2026-12-19",
+      "description": "Authorized DNS review verified that no SPF record is published for the fictional domain.",
+      "evidence": "TXT lookup for acme-fictional.example returned no SPF record during the fictional review.",
+      "metadata": { "record": "spf", "presence": "absent_verified" },
+      "confidence": 0.82,
+      "collection_method": "dns_resolver"
+    },
+    {
+      "id": "gp-demo-dns-dmarc",
+      "record_type": "dns_observation",
+      "domain": "acme-fictional.example",
+      "source": "Fictional authorized DNS review",
+      "observed_at": "2026-12-19",
+      "description": "DMARC record is present with p=none (monitor only) in the fictional review.",
+      "evidence": "TXT _dmarc.acme-fictional.example shows 'v=DMARC1; p=none; rua=mailto:dmarc-reports@acme-fictional.example'.",
+      "metadata": { "record": "dmarc", "presence": "present", "policy": "none" },
+      "confidence": 0.74,
+      "collection_method": "dns_resolver"
+    },
+    {
+      "id": "gp-demo-dns-dkim",
+      "record_type": "dns_observation",
+      "domain": "acme-portal.example",
+      "source": "Fictional authorized DNS review",
+      "observed_at": "2026-12-19",
+      "description": "Authorized review verified that the default DKIM selector is absent for the fictional portal domain.",
+      "evidence": "TXT default._domainkey.acme-portal.example returned no key record.",
+      "metadata": { "record": "dkim", "selector": "default", "presence": "absent_verified" },
+      "confidence": 0.7,
+      "collection_method": "dns_resolver"
+    },
+    {
+      "id": "gp-demo-dns-gap",
+      "record_type": "dns_observation",
+      "domain": "acme-portal.example",
+      "source": "Fictional authorized DNS review",
+      "observed_at": "2026-12-19",
+      "description": "CAA records were not collected in this fictional import. This is an evidence gap, not a finding.",
+      "evidence": "CAA collection was skipped by the fictional reviewer.",
+      "metadata": { "record": "caa", "presence": "not_collected" },
+      "collection_method": "dns_resolver"
+    },
+    {
+      "id": "gp-demo-footprint-1",
+      "record_type": "digital_footprint",
+      "domain": "acme-portal.example",
+      "source": "Fictional asset inventory review",
+      "observed_at": "2026-12-16",
+      "description": "Public reference found to a fictional admin console that is not expected to be public.",
+      "evidence": "A fictional public bookmark page links to 'admin.acme-portal.example'; the fictional owner marked it internal-only.",
+      "metadata": {
+        "endpoint": "admin.acme-portal.example",
+        "service": "Admin console",
+        "exposure": "public",
+        "expected_public": false,
+        "internal_asset_reference": "admin-console"
+      },
+      "confidence": 0.68,
+      "collection_method": "authorized_export"
+    },
+    {
+      "id": "gp-demo-identity-1",
+      "record_type": "domain_identity",
+      "domain": "acme-portal.example",
+      "source": "Fictional brand register review",
+      "observed_at": "2026-12-14",
+      "description": "Two inconsistent organization identity strings are used for the same fictional portal domain.",
+      "evidence": "Fictional register lists canonical 'Acme Fictional Ltd' while the portal footer shows 'Acme Fictional Portal Group'.",
+      "metadata": {
+        "identity_type": "organization_name",
+        "canonical": "Acme Fictional Ltd",
+        "observed": "Acme Fictional Portal Group",
+        "issue": "inconsistent"
+      },
+      "confidence": 0.66,
+      "collection_method": "authorized_export"
+    },
+    {
+      "id": "gp-demo-obsolete-1",
+      "record_type": "obsolete_record",
+      "domain": "acme-fictional.example",
+      "source": "Fictional public directory listing",
+      "observed_at": "2026-12-13",
+      "description": "A fictional public office directory entry was last verified more than a year before the reference date and is still public.",
+      "evidence": "Fictional directory still lists a retired office address last verified on 2024-11-01.",
+      "metadata": { "record_kind": "office directory entry", "last_verified_at": "2024-11-01", "still_public": true },
+      "confidence": 0.6,
+      "collection_method": "manual_assessment"
+  },
+    {
+      "id": "gp-demo-disclosure-1",
+      "record_type": "information_disclosure",
+      "domain": "acme-portal.example",
+      "source": "Fictional authorized assessment",
+      "observed_at": "2026-12-12",
+      "description": "Authorized fictional assessment reported organizational details in a public press kit.",
+      "evidence": "Fictional press kit included internal team structure and an unreleased product code name.",
+      "metadata": { "summary": "Fictional press kit exposes internal team structure and product code name.", "disclosed": "organization" },
+      "confidence": 0.7,
+      "collection_method": "third_party_report"
+    },
+    {
+      "id": "gp-demo-dmp-1",
+      "record_type": "public_document",
+      "domain": "acme-fictional.example",
+      "source": "Fictional public file share",
+      "source_url": "https://acme-fictional.example/files/runbook-draft.pdf",
+      "observed_at": "2026-12-11",
+      "description": "A fictional internal runbook draft is described as publicly located.",
+      "evidence": "A fictional public file share lists 'runbook-draft.pdf' marked internal in the fictional observation.",
+      "metadata": {
+        "title": "Fictional Runbook Draft",
+        "classification": "internal",
+        "contains_organizational_info": true,
+        "url": "https://acme-fictional.example/files/runbook-draft.pdf"
+      },
+      "confidence": 0.79,
+      "collection_method": "manual_assessment"
+    }
+  ]
+}

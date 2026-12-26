@@ -1,0 +1,47 @@
+{
+  "asset_name": "Example production model",
+  "assets": [
+    {
+      "id": "web-app",
+      "name": "Customer Portal",
+      "type": "web_application",
+      "environment": "production",
+      "criticality": "high",
+      "internet_exposed": true,
+      "description": "Customer-facing portal",
+      "owner": "team-web"
+    },
+    {
+      "id": "internal-db",
+      "name": "Payments DB",
+      "type": "server",
+      "environment": "production",
+      "criticality": "critical"
+    },
+    {
+      "id": "batch-worker",
+      "name": "Batch Worker",
+      "type": "server",
+      "environment": "production",
+      "criticality": "medium"
+    }
+  ],
+  "services": [
+    {
+      "id": "svc-public-api",
+      "name": "Public API",
+      "service_type": "api",
+      "host": "web-app",
+      "port": 443,
+      "protocol": "https",
+      "exposure": "internet",
+      "description": "Public API"
+    }
+  ],
+  "relationships": [
+    { "source": "svc-public-api", "destination": "internal-db", "type": "depends_on", "provenance": "CMDB export 2026-12-01" },
+    { "source": "web-app", "destination": "identity:u_carol", "type": "trusts", "provenance": "Application owner access note" },
+    { "source": "web-app", "destination": "batch-worker", "type": "connects_to", "provenance": "Network diagram v3" },
+    { "source": "batch-worker", "destination": "web-app", "type": "connects_to", "provenance": "Network diagram v3" }
+  ]
+}
