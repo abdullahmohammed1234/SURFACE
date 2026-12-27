@@ -8,22 +8,22 @@ import { EmptyState } from '@/components/ui/states';
 import { cn } from '@/lib/utils';
 
 const KIND_COLOR: Record<string, string> = {
-  asset: '#3ec7e0',
-  service: '#7ed6a5',
-  identity: '#f5a524',
-  software_package: '#9aa4b2',
-  vulnerability: '#e5484d',
-  role: '#b18cff',
-  permission: '#e8c468',
-  application: '#3ec7e0',
-  database: '#3ec7e0',
+  asset: '#78a7b3',
+  service: '#8fb28c',
+  identity: '#d9a441',
+  software_package: '#9c9484',
+  vulnerability: '#e05243',
+  role: '#b493d6',
+  permission: '#e3c06a',
+  application: '#78a7b3',
+  database: '#78a7b3',
 };
 
 const VERIFICATION_EDGE: Record<VerificationStatus, { color: string; style: 'solid' | 'dashed' | 'dotted' }> = {
-  verified: { color: '#3dd68c', style: 'solid' },
-  inferred: { color: '#3ec7e0', style: 'dashed' },
-  hypothetical: { color: '#f5a524', style: 'dotted' },
-  unverified: { color: '#8b94a3', style: 'dashed' },
+  verified: { color: '#82ad80', style: 'solid' },
+  inferred: { color: '#78a7b3', style: 'dashed' },
+  hypothetical: { color: '#d9a441', style: 'dotted' },
+  unverified: { color: '#847d70', style: 'dashed' },
 };
 
 export interface GraphContainerProps {
@@ -37,8 +37,8 @@ export interface GraphContainerProps {
 
 /**
  * Cytoscape.js graph container. Node color shows entity kind. Edge color and
- * line style show verification: solid green = verified, dashed cyan = inferred,
- * dotted amber = hypothetical.
+ * line style show verification: solid sage = verified, dashed blue = inferred,
+ * dotted amber = hypothetical, dashed stone = unverified.
  */
 export function GraphContainer({ graph, simulated = false, className, height = 380, onSelect }: GraphContainerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -62,7 +62,7 @@ export function GraphContainer({ graph, simulated = false, className, height = 3
       data: {
         id: `${node.kind}:${node.ref.id}`,
         label: node.label,
-        color: KIND_COLOR[node.kind] ?? '#9aa4b2',
+        color: KIND_COLOR[node.kind] ?? '#9c9484',
         size: 26 + Math.min(node.findingCount, 4) * 5,
       },
     }));
@@ -91,24 +91,24 @@ export function GraphContainer({ graph, simulated = false, className, height = 3
           selector: 'node',
           style: {
             'background-color': 'data(color)',
-            'border-color': '#0e1014',
+            'border-color': '#171613',
             'border-width': 2,
             width: 'data(size)',
             height: 'data(size)',
             label: 'data(label)',
-            color: '#c4ccd8',
-            'font-size': '10px',
-            'font-family': 'ui-monospace, monospace',
+            color: '#e6e0d4',
+            'font-size': '11px',
+            'font-family': 'IBM Plex Mono, ui-monospace, monospace',
             'text-valign': 'bottom',
             'text-margin-y': 7,
-            'text-max-width': '92px',
+            'text-max-width': '112px',
             'text-wrap': 'wrap',
             'text-overflow-wrap': 'anywhere',
           },
         },
         {
           selector: 'node:selected',
-          style: { 'border-color': '#eef1f5', 'border-width': 3 },
+          style: { 'border-color': '#f2ede3', 'border-width': 3 },
         },
         {
           selector: 'edge',
@@ -120,11 +120,11 @@ export function GraphContainer({ graph, simulated = false, className, height = 3
             'target-arrow-shape': 'triangle',
             'arrow-scale': 0.8,
             'curve-style': 'bezier',
-            'font-size': '8px',
-            color: '#8b94a3',
+            'font-size': '9px',
+            color: '#b7afa0',
             'text-rotation': 'autorotate',
-            'text-background-color': '#0e1014',
-            'text-background-opacity': 0.85,
+            'text-background-color': '#171613',
+            'text-background-opacity': 0.9,
             'text-background-padding': '2px',
           },
         },
@@ -181,19 +181,19 @@ export function GraphContainer({ graph, simulated = false, className, height = 3
             <span className="size-2 rounded-full bg-info" /> Asset
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#7ed6a5]" /> Service
+            <span className="size-2 rounded-full bg-[#8fb28c]" /> Service
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="size-2 rounded-full bg-warning" /> Identity
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#9aa4b2]" /> Package
+            <span className="size-2 rounded-full bg-[#9c9484]" /> Package
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#b18cff]" /> Role
+            <span className="size-2 rounded-full bg-[#b493d6]" /> Role
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-[#e8c468]" /> Permission
+            <span className="size-2 rounded-full bg-[#e3c06a]" /> Permission
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-px w-4 bg-success" /> Verified

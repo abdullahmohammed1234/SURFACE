@@ -1,0 +1,296 @@
+
+> surface@0.1.0 check
+> npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> surface@0.1.0 lint
+> eslint .
+
+
+C:\projects\surface\apps\web\src\components\domain\severity-badge.tsx
+  40:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\projects\surface\apps\web\src\components\ui\badge.tsx
+  6:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\projects\surface\apps\web\src\components\ui\button.tsx
+  7:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+✖ 3 problems (0 errors, 3 warnings)
+
+
+> surface@0.1.0 typecheck
+> npm run build -w @surface/shared && npm run typecheck -w @surface/api && npm run typecheck -w @surface/web && npm run typecheck -w @surface/shared
+
+
+> @surface/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @surface/api@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json
+
+
+> @surface/web@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @surface/shared@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> surface@0.1.0 test
+> npm run test -w @surface/shared && npm run test -w @surface/api && npm run test -w @surface/web
+
+
+> @surface/shared@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/projects/surface/packages/shared[39m
+
+ [32m✓[39m src/reporting/reporting.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/prioritization/breakdown.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/prioritization/prioritization.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 20:10:04
+[2m   Duration [22m 397ms[2m (import 36%, tests 29%, transform 24%, worker 10%)[22m
+
+
+> @surface/api@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/projects/surface/apps/api[39m
+
+(node:12008) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[90mstderr[2m | tests/ghostprint.test.ts[2m > [22m[2mGHOSTPRINT API[2m > [22m[2mrolls back the whole import atomically when persistence fails
+[22m[39m[scan scn_92a840b6-5610-4d15-a0d2-3cbba85d838a] Persistence failed: injected ghostprint failure
+
+ [32m✓[39m tests/ghostprint.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 1788[2mms[22m[39m
+   [32m✓[39m GHOSTPRINT API [2m(8)[22m
+     [33m[2m✓[22m[39m isolates organizations, enforces authorization and keeps what-if read-only[33m 338[2mms[22m[39m
+(node:444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/ghostprint-coverage.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1486[2mms[22m[39m
+   [32m✓[39m GHOSTPRINT coverage API semantics [2m(7)[22m
+     [33m[2m✓[22m[39m a partial DNS import does not resolve out-of-scope document or contact findings[33m 335[2mms[22m[39m
+(node:24364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/cross-engine.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1604[2mms[22m[39m
+   [32m✓[39m Cross-engine Intelligence Core, dependency graph and P2 reports [2m(7)[22m
+     [33m[2m✓[22m[39m returns a scan-scoped dependency graph with direct, transitive, vulnerable and advisory data[33m 323[2mms[22m[39m
+ [32m✓[39m tests/attackmap.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 7245[2mms[22m[39m
+   [32m✓[39m ATTACKMAP path analysis [2m(6)[22m
+     [33m[2m✓[22m[39m stays fast on a large synthetic graph and never exceeds the expansion limit[33m 1973[2mms[22m[39m
+   [32m✓[39m ATTACKMAP API, cross-engine integration, what-if and reports [2m(12)[22m
+     [33m[2m✓[22m[39m imports a JSON model, links VULNTRACE and PRIVILEGE evidence and produces ranked potential paths[33m 670[2mms[22m[39m
+     [33m[2m✓[22m[39m supports repeated imports with stable asset ids, stale finding resolution and stale relationship pruning[33m 406[2mms[22m[39m
+     [33m[2m✓[22m[39m simulates remediation without changing the model, findings, relationships or assessments[33m 465[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces authentication, authorization and organization isolation[33m 488[2mms[22m[39m
+     [33m[2m✓[22m[39m extends JSON and Markdown reports with infrastructure, paths and optional simulation data[33m 463[2mms[22m[39m
+     [33m[2m✓[22m[39m reconciles persisted path findings after VULNTRACE triage, resolve and reopen, and keeps reports and what-if in agreement[33m 561[2mms[22m[39m
+     [33m[2m✓[22m[39m reconciles a PRIVILEGE-supported path when its supporting finding is resolved and reopened, without touching unrelated paths[33m 343[2mms[22m[39m
+     [33m[2m✓[22m[39m reconciles paths after relationship replacement by re-import, asset exposure edits and same-path evidence updates[33m 653[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps reconciliation inside the organization boundary[33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m rolls back triage and path changes when reconciliation fails, records the failure and recovers on retry[33m 345[2mms[22m[39m
+(node:26872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/p5.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1543[2mms[22m[39m
+   [32m✓[39m P5 Command Center, narratives, remediation, what-if and reports [2m(5)[22m
+     [33m[2m✓[22m[39m aggregates a real Command Center across engines, supports filters and isolates organizations[33m 485[2mms[22m[39m
+ [32m✓[39m tests/scan.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1382[2mms[22m[39m
+(node:31932) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/scan-security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1329[2mms[22m[39m
+   [32m✓[39m upload validation and malicious manifests [2m(5)[22m
+     [33m[2m✓[22m[39m rejects a second scan while one is already running for the organization[33m 457[2mms[22m[39m
+ [32m✓[39m tests/privilege.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 1083[2mms[22m[39m
+   [32m✓[39m PRIVILEGE API and Intelligence Core integration [2m(5)[22m
+     [33m[2m✓[22m[39m enforces authentication, role authorization and organization isolation[33m 382[2mms[22m[39m
+(node:28340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/auth.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 908[2mms[22m[39m
+   [32m✓[39m authentication [2m(7)[22m
+     [33m[2m✓[22m[39m logs in with correct credentials and rejects wrong credentials with one generic message[33m 301[2mms[22m[39m
+ [32m✓[39m tests/risk-transparency.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1340[2mms[22m[39m
+   [32m✓[39m asset criticality, persisted context and risk transparency [2m(7)[22m
+     [33m[2m✓[22m[39m enforces authentication, role checks and organization isolation for assets[33m 301[2mms[22m[39m
+(node:53912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/isolation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 657[2mms[22m[39m
+ [32m✓[39m tests/security.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 909[2mms[22m[39m
+ [32m✓[39m tests/osv.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m tests/lockfile.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+(node:33532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/migrations.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m tests/cvss-normalize.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+(node:53028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/core.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/osv.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+
+[2m Test Files [22m [1m[32m17 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (18)[39m
+[2m      Tests [22m [1m[32m172 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (173)[39m
+[2m   Start at [22m 20:10:05
+[2m   Duration [22m 17.45s[2m (tests 72%, import 25%, transform 3%)[22m
+
+[2m    Isolate [22m [33m18 workers spawned[39m[2m · ~240ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.92s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+> @surface/web@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/projects/surface/apps/web[39m
+
+ [32m✓[39m src/components/domain/design-system.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 494[2mms[22m[39m
+ [32m✓[39m src/components/domain/p2.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 766[2mms[22m[39m
+   [32m✓[39m AssetContextDialog [2m(1)[22m
+     [33m[2m✓[22m[39m loads an asset risk view, saves criticality and shows the recalculated score with history[33m 302[2mms[22m[39m
+ [32m✓[39m src/pages/p5.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 2060[2mms[22m[39m
+   [32m✓[39m P5 public pages [2m(3)[22m
+     [33m[2m✓[22m[39m landing page has required hero, CTAs, four engines, fictional demo and legal links[33m 745[2mms[22m[39m
+   [32m✓[39m P5 Command Center [2m(2)[22m
+     [33m[2m✓[22m[39m renders real aggregation, engine status, priority filtering and activity[33m 363[2mms[22m[39m
+ [32m✓[39m src/pages/ghostprint.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 9749[2mms[22m[39m
+   [32m✓[39m GHOSTPRINT page import workflow [2m(8)[22m
+     [33m[2m✓[22m[39m shows the empty initial state, explains the empty workspace and renders all 12 documented rules with limitations[33m 1050[2mms[22m[39m
+     [33m[2m✓[22m[39m hides all import controls for a read-only viewer and explains why[33m 383[2mms[22m[39m
+     [33m[2m✓[22m[39m previews a JSON file with count, categories and sample records, submits the exact payload and shows processing then partial coverage[33m 1924[2mms[22m[39m
+     [33m[2m✓[22m[39m masks raw email and phone contact data in local preview samples without changing the submitted content[33m 480[2mms[22m[39m
+     [33m[2m✓[22m[39m previews a CSV file with count and categories and blocks confirmation for invalid files[33m 982[2mms[22m[39m
+     [33m[2m✓[22m[39m shows a server validation rejection without replacing existing observations or findings[33m 414[2mms[22m[39m
+     [33m[2m✓[22m[39m shows a useful authorization error when an import is forbidden[33m 501[2mms[22m[39m
+     [33m[2m✓[22m[39m shows a failed import alert and keeps the prior snapshot state instead of presenting stale data as fresh[33m 1594[2mms[22m[39m
+   [32m✓[39m GHOSTPRINT page findings and drawer [2m(2)[22m
+     [33m[2m✓[22m[39m filters findings by search, severity and status, explains empty results and opens the correct detail with masked evidence[33m 1157[2mms[22m[39m
+     [33m[2m✓[22m[39m renders stored observations with masked evidence and safe external URL attributes[33m 358[2mms[22m[39m
+   [32m✓[39m GHOSTPRINT page resilience and accessibility [2m(4)[22m
+     [33m[2m✓[22m[39m provides accessible labels and keyboard-focusable native controls for import, filters and rules[33m 560[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m   Start at [22m 20:10:24
+[2m   Duration [22m 14.24s[2m (tests 42%, environment 38%, import 11%, setup 6%, transform 2%)[22m
+
+
+> surface@0.1.0 build
+> npm run build -w @surface/shared && npm run build -w @surface/api && npm run build -w @surface/web
+
+
+> @surface/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @surface/api@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @surface/web@0.1.0 build
+> tsc -b tsconfig.json && vite build
+
+[36mvite v8.4.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2917 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                      0.58 kB │ gzip:   0.33 kB
+dist/assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2         4.56 kB
+dist/assets/ibm-plex-mono-symbols2-500-normal-BjA2Bprp.woff2         4.58 kB
+dist/assets/ibm-plex-mono-vietnamese-400-normal-C25O_gUR.woff2       5.06 kB
+dist/assets/ibm-plex-mono-vietnamese-500-normal-B3sXsFcJ.woff2       5.20 kB
+dist/assets/ibm-plex-serif-vietnamese-400-normal-CbiZ60rr.woff2      5.49 kB
+dist/assets/ibm-plex-serif-vietnamese-500-normal-CG8hKO6D.woff2      5.55 kB
+dist/assets/ibm-plex-serif-vietnamese-600-normal-e7sSQRS5.woff2      5.64 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-eQynD5KA.woff2     6.33 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2     6.34 kB
+dist/assets/ibm-plex-mono-extra-400-normal-CxmUuivM.woff2            6.62 kB
+dist/assets/ibm-plex-mono-extra-500-normal-DuX1xMs0.woff2            6.81 kB
+dist/assets/ibm-plex-serif-extra-400-normal-BTIWz3bm.woff2           6.86 kB
+dist/assets/ibm-plex-serif-extra-500-normal-B1rV0SoZ.woff2           6.88 kB
+dist/assets/ibm-plex-serif-extra-600-normal-Cxk5BYqT.woff2           7.00 kB
+dist/assets/ibm-plex-sans-vietnamese-400-normal-D_3GD9qK.woff2       7.38 kB
+dist/assets/ibm-plex-sans-vietnamese-500-normal-CcduDMt-.woff2       7.55 kB
+dist/assets/ibm-plex-sans-vietnamese-600-normal-BhS0Wq36.woff2       7.71 kB
+dist/assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2         7.76 kB
+dist/assets/ibm-plex-mono-cyrillic-500-normal-XM-BGxCh.woff2         7.88 kB
+dist/assets/ibm-plex-serif-cyrillic-ext-500-normal-BiKsHON2.woff2    8.32 kB
+dist/assets/ibm-plex-serif-cyrillic-ext-600-normal-DijdLnYE.woff2    8.36 kB
+dist/assets/ibm-plex-serif-cyrillic-ext-400-normal-D5cV9j_5.woff2    8.48 kB
+dist/assets/ibm-plex-sans-extra-400-normal-C7fnXdKr.woff2            8.63 kB
+dist/assets/ibm-plex-sans-extra-600-normal-DmYL2WzG.woff2            8.83 kB
+dist/assets/ibm-plex-sans-extra-500-normal-CRIDHyGP.woff2            8.89 kB
+dist/assets/ibm-plex-sans-greek-400-normal-D-UEEHhL.woff2            9.17 kB
+dist/assets/ibm-plex-sans-greek-600-normal-CcFyJz5j.woff2            9.54 kB
+dist/assets/ibm-plex-sans-greek-500-normal-BUbTD0am.woff2            9.58 kB
+dist/assets/ibm-plex-sans-cyrillic-ext-400-normal-CqRzALeg.woff2    11.36 kB
+dist/assets/ibm-plex-sans-cyrillic-ext-500-normal-BZbzCluy.woff2    11.62 kB
+dist/assets/ibm-plex-serif-cyrillic-500-normal-g27e7V1o.woff2       11.63 kB
+dist/assets/ibm-plex-sans-cyrillic-ext-600-normal-CXxJvt--.woff2    11.68 kB
+dist/assets/ibm-plex-serif-cyrillic-400-normal-fUJZlYAU.woff2       11.69 kB
+dist/assets/ibm-plex-serif-cyrillic-600-normal-CelY6kDB.woff2       11.70 kB
+dist/assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2       12.11 kB
+dist/assets/ibm-plex-mono-latin-ext-500-normal-XSQSeftP.woff2       12.20 kB
+dist/assets/ibm-plex-mono-latin-400-normal-pQfRb10J.woff2           13.94 kB
+dist/assets/ibm-plex-sans-cyrillic-400-normal-C2mK_YaI.woff2        14.10 kB
+dist/assets/ibm-plex-mono-latin-500-normal-D2yMuP1p.woff2           14.18 kB
+dist/assets/ibm-plex-sans-cyrillic-500-normal-CshC2WA0.woff2        14.30 kB
+dist/assets/ibm-plex-sans-cyrillic-600-normal-BBpHiNlc.woff2        14.34 kB
+dist/assets/ibm-plex-serif-latin-ext-500-normal-Cuh0Ex1F.woff2      14.41 kB
+dist/assets/ibm-plex-serif-latin-ext-400-normal-bW4lzn9G.woff2      14.46 kB
+dist/assets/ibm-plex-serif-latin-ext-600-normal-6V42XhDd.woff2      14.52 kB
+dist/assets/ibm-plex-sans-latin-ext-400-normal-ukQYpYNQ.woff2       14.73 kB
+dist/assets/ibm-plex-sans-latin-ext-500-normal-B6eOi71t.woff2       15.22 kB
+dist/assets/ibm-plex-sans-latin-ext-600-normal-BQvFDtHZ.woff2       15.24 kB
+dist/assets/ibm-plex-serif-latin-400-normal-B1YyELtD.woff2          19.06 kB
+dist/assets/ibm-plex-serif-latin-500-normal-CqS3go7_.woff2          19.68 kB
+dist/assets/ibm-plex-serif-latin-600-normal-DvXPcVVC.woff2          19.92 kB
+dist/assets/ibm-plex-sans-latin-400-normal-BVAv1iAp.woff2           22.54 kB
+dist/assets/ibm-plex-sans-latin-500-normal-CDZzv9iZ.woff2           24.23 kB
+dist/assets/ibm-plex-sans-latin-600-normal-7mvG2yWU.woff2           24.37 kB
+dist/assets/index-Bo_yVW71.css                                      85.18 kB │ gzip:  14.51 kB
+dist/assets/plus-DM_1x_LS.js                                         0.18 kB │ gzip:   0.16 kB
+dist/assets/clock-BNn7JFQ8.js                                        0.19 kB │ gzip:   0.18 kB
+dist/assets/search-DfLPOd_q.js                                       0.20 kB │ gzip:   0.18 kB
+dist/assets/rotate-ccw-clock-B81foAej.js                             0.29 kB │ gzip:   0.23 kB
+dist/assets/file-braces-BW28C39D.js                                  0.52 kB │ gzip:   0.30 kB
+dist/assets/sparkles-B0zZg_E5.js                                     0.54 kB │ gzip:   0.31 kB
+dist/assets/severity-badge-C2k7R4wz.js                               1.93 kB │ gzip:   0.92 kB
+dist/assets/engine-masthead-BQFzSRlj.js                              2.38 kB │ gzip:   1.08 kB
+dist/assets/states-B1crn29w.js                                       2.70 kB │ gzip:   1.06 kB
+dist/assets/finding-card-BIcR4PJ4.js                                 3.89 kB │ gzip:   1.55 kB
+dist/assets/graph-container-CLPBNirS.js                              5.68 kB │ gzip:   2.08 kB
+dist/assets/narratives-TIm-1Des.js                                  11.64 kB │ gzip:   3.23 kB
+dist/assets/dependency-graph-DhVPeuGt.js                            12.35 kB │ gzip:   4.06 kB
+dist/assets/graph-eD4oU8SU.js                                       14.40 kB │ gzip:   4.56 kB
+dist/assets/whatif-0wybKVMu.js                                      15.50 kB │ gzip:   4.29 kB
+dist/assets/exposure-DXjsjXkp.js                                    18.07 kB │ gzip:   5.55 kB
+dist/assets/remediation-DH6Zz8l3.js                                 20.33 kB │ gzip:   6.03 kB
+dist/assets/vulntrace-8H2eJnyl.js                                   21.11 kB │ gzip:   6.76 kB
+dist/assets/command-center-zg8ud13W.js                              24.52 kB │ gzip:   6.90 kB
+dist/assets/privilege-DfSVHEBm.js                                   28.42 kB │ gzip:   7.80 kB
+dist/assets/ghostprint-C7Dldsr3.js                                  38.73 kB │ gzip:  10.15 kB
+dist/assets/attackmap-DfMGXSY4.js                                   49.87 kB │ gzip:  12.74 kB
+dist/assets/reports-KosMYSKU.js                                     57.17 kB │ gzip:  10.68 kB
+dist/assets/evidence-panel-Cot7d60L.js                              96.17 kB │ gzip:  27.79 kB
+dist/assets/finding-detail-BPUSKWW9.js                             103.41 kB │ gzip:  29.46 kB
+dist/assets/cytoscape.esm-pKpH_-Zo.js                              440.17 kB │ gzip: 138.96 kB
+dist/assets/index-DvqAlcME.js                                      492.83 kB │ gzip: 156.17 kB
+
+[32m✓ built in 1.06s[39m

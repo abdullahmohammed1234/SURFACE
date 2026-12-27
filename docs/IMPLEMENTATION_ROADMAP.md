@@ -1,5 +1,7 @@
 # SURFACE — Implementation Roadmap
 
+> **Historical document note (SURFACE 1.1).** Sections below record P0–P4 delivery in their original form. Later changes: P5 added the public landing page, Command Center, Exposure Narratives, Remediation Command Center, What-If Studio, migration 6 (`p5_remediation_notes`) and split auth screens; P5.1 removed the "Design system" page and its fixtures from the app; SURFACE 1.1 added the editorial design system, grouped sidebar shell, engine mastheads, executive-briefing Command Center, judge onboarding, documentation set and a new visual QA record (`artifacts/surface-1-1/visual-qa.md`). The Gemini explanation endpoint listed as deferred remains **not implemented**; the provider class and grounding checks exist server-side only. Current status lives in `README.md`, `docs/P5_SUBMISSION.md` and `docs/JUDGE_GUIDE.md`.
+
 ## P0 — Foundation (delivered)
 
 - npm workspaces monorepo: `@surface/shared`, `@surface/api`, `@surface/web`.

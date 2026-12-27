@@ -209,22 +209,33 @@ export function ExposurePage({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Workspace: <span className="text-foreground">{state.me.organization.name}</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Role: <span className="text-foreground">{titleCase(state.me.role)}</span>
-          </span>
-          {priorities ? (
-            <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-              <span className="tabular text-foreground">{findingCount}</span> findings · <span className="tabular text-foreground">{chainCount}</span> chains ·
-              model <span className="font-mono text-foreground">{priorities.algorithmVersion}</span>
-            </span>
-          ) : null}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+      <section aria-label="Exposure summary" className="paper-panel p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="section-overline">Unified ranked exposures</p>
+            <h2 className="mt-2 max-w-2xl text-balance font-display text-2xl font-medium leading-tight sm:text-[30px]">
+              One priority list across four engines.
+            </h2>
+            <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-muted-foreground">
+              Active findings and stored exposure chains ranked by the deterministic risk model. A high score means &ldquo;look here first&rdquo;; it
+              is not a probability of compromise, and connected chains are not confirmed attack paths.
+            </p>
+            <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+              <span className="rounded-sm border border-border-strong bg-surface-2 px-2 py-1">
+                Workspace: <span className="text-foreground">{state.me.organization.name}</span>
+              </span>
+              <span className="rounded-sm border border-border-strong bg-surface-2 px-2 py-1">
+                Role: <span className="text-foreground">{titleCase(state.me.role)}</span>
+              </span>
+              {priorities ? (
+                <span className="rounded-sm border border-border-strong bg-surface-2 px-2 py-1">
+                  <span className="tabular text-foreground">{findingCount}</span> findings · <span className="tabular text-foreground">{chainCount}</span>{' '}
+                  chains · model <span className="font-mono text-foreground">{priorities.algorithmVersion}</span>
+                </span>
+              ) : null}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" size="sm" onClick={() => setAssetDialogOpen(true)}>
             <Building2 aria-hidden="true" />
             Assets &amp; context
@@ -241,8 +252,9 @@ export function ExposurePage({
             <FileText aria-hidden="true" />
             {exporting === 'markdown' ? 'Exporting…' : 'Export Markdown'}
           </Button>
+          </div>
         </div>
-      </div>
+      </section>
 
       {exportError ? <Alert variant="danger" title="Export failed">{exportError}</Alert> : null}
 

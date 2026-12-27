@@ -1,42 +1,99 @@
-# SURFACE — Design System
+# SURFACE — Design System (v1.1, Editorial Security Intelligence)
 
-Tokens live in `apps/web/src/index.css`. Components live in `apps/web/src/components/ui` (primitives) and `apps/web/src/components/domain` (security-specific). Components are exercised by the web test suite.
+Tokens live in `apps/web/src/index.css`. Primitives live in `apps/web/src/components/ui`; security-specific components live in `apps/web/src/components/domain`. Shared engine metadata lives in `apps/web/src/lib/engines.ts`. The system is exercised by the web test suite and the SURFACE 1.1 visual QA record in `artifacts/surface-1-1/visual-qa.md`.
 
 ## 1. Direction
 
-SURFACE looks like an enterprise security console, not a generic analytics dashboard.
+SURFACE reads like an editorial security briefing, not a generic analytics dashboard.
 
-- **Dark-first.** Near-black canvas, graphite panels, one-pixel borders, restrained depth.
-- **Color has meaning.** Crimson is reserved for danger and the single primary action. Amber = warning or unmodeled certainty. Cyan = informational intelligence and inferred links. Green = verified or resolved.
-- **Calm surfaces.** Subtle gradients only on the intro panel and panel headers. Grid pattern only behind graph canvases. No neon, no glow, no decorative charts.
-- **Color is never the only signal.** Severity and verification always pair color with a label and an icon. Hypothetical uses a dashed border.
-- **Data is legible.** Tabular numerals for scores and counts, monospace for ids, hashes and algorithm versions.
-- **Motion is purposeful.** 150–200 ms fades and 1 px lifts. All motion respects `prefers-reduced-motion`.
+- **Warm graphite and stone.** The canvas is a warm near-black; panels are slightly lighter stone with hairline rules. Surfaces feel printed, not glassy.
+- **One accent, used sparingly.** Burnt orange/vermilion marks the primary action, active navigation, section overlines and editorial figures. Engine hues stay muted and inside the same warm family.
+- **Typography carries hierarchy.** IBM Plex Serif for display headings and large figures, IBM Plex Sans for interface copy, IBM Plex Mono for ids, hashes, overlines, algorithm versions and data labels. All three are bundled locally through `@fontsource`.
+- **Editorial composition.** Open layouts, hairline section rules, inline statistics, asymmetric two-column bands, ruled lists and quiet inset panels are preferred over repeating the same bordered card for every item.
+- **Color is never the only signal.** Severity, verification, status and confidence always pair color with a label and/or icon. Hypothetical uses a dashed border.
+- **Data stays legible.** Tabular numerals for scores and counts; no decorative chart has been added; every figure shown comes from the API or the deterministic formula.
+- **Motion is restrained.** Short fades and 1 px lifts only; everything collapses under `prefers-reduced-motion`.
 
-Avoid: glowing borders, multicolor gradients, decorative sparklines, fake metrics, crowded layouts, cards inside cards inside cards.
+Avoid: neon, glow, glassmorphism, multicolor gradients, decorative sparklines, invented metrics, dashboard sameness, and four unrelated engine themes.
 
 ## 2. Tokens
 
+All tokens are declared in `:root` and mapped into Tailwind's `@theme inline` block, so utilities such as `bg-card`, `text-muted-foreground`, `border-rule-strong`, `text-engine-attackmap`, `bg-primary-soft` and `shadow-float` resolve from tokens.
+
+### Surfaces and text
+
 | Token | Value | Use |
 | --- | --- | --- |
-| `--background` | `#08090b` | Page canvas |
-| `--card` | `#0e1014` | Panels |
-| `--surface-2` | `#14171d` | Nested rows, evidence blocks, chips |
-| `--surface-3` | `#1b2028` | Active nav item, secondary buttons, meters |
-| `--border` / `--border-strong` | `#21262f` / `#303846` | Dividers / controls and emphasis |
-| `--foreground` | `#eef1f5` | Primary text |
-| `--muted-foreground` | `#8b94a3` | Secondary text |
-| `--subtle` | `#626c7c` | Overlines, metadata |
-| `--primary` / `--primary-hover` | `#e0464b` / `#ef5a5f` | Primary action, brand mark |
-| `--danger` | `#e5484d` | Critical, destructive, errors |
-| `--warning` | `#f5a524` | Warnings, hypothetical, triaged |
-| `--info` | `#3ec7e0` | Informational, inferred, in remediation |
-| `--success` | `#3dd68c` | Verified, resolved, online |
-| `--radius` | `0.625rem` | Cards and panels (sm: 6px, md: 8px, xl: 14px) |
-| `--font-sans` | Inter → system UI stack | All UI text |
-| `--font-mono` | JetBrains Mono → system mono | Ids, hashes, scores, versions |
+| `--background` | `#100f0d` | Page canvas |
+| `--sidebar` | `#0c0b09` | Desktop navigation sidebar |
+| `--card` | `#171613` | Panels and cards |
+| `--surface-2` | `#1f1d19` | Nested rows, evidence blocks, well fills |
+| `--surface-3` | `#292620` | Active nav item, secondary controls, meters |
+| `--muted` | `#1b1a16` | Quiet fills |
+| `--foreground` | `#f2ede3` | Primary text (warm paper) |
+| `--muted-foreground` | `#aaa294` | Secondary text |
+| `--subtle` | `#847d70` | Overlines and metadata |
+| `--border` / `--border-strong` | `#2c2923` / `#464035` | Hairlines / controls and emphasis |
+| `--rule` / `--rule-strong` | `rgba(242,237,227,.11)` / `.26` | Editorial section rules |
+| `--shadow-panel` | `0 1px 0 rgba(255,255,255,.035) inset, 0 22px 48px -30px rgba(0,0,0,.95)` | `paper-panel`, elevated cards |
+| `--shadow-float` | `0 28px 70px -24px rgba(0,0,0,.92)` | Dialogs |
 
-Soft variants (`--danger-soft`, `--warning-soft`, `--info-soft`, `--success-soft`) are 12% tints for badge and alert backgrounds. Each semantic token is mapped into Tailwind's `@theme inline` block, so `bg-card`, `text-muted-foreground`, `border-border-strong`, `text-info` and similar utilities work directly.
+The body adds two faint radial washes (primary at top-left, info at top-right) and a 2.8%-opacity SVG paper grain via `body::before`. No orbs, no glow.
+
+### Accent and semantic colors
+
+| Token | Value | Text token | Use |
+| --- | --- | --- | --- |
+| `--primary` / `--primary-hover` | `#e25b2f` / `#f06a3d` | `--primary-foreground` `#1c0f09` | Primary action, active nav, section overlines |
+| `--primary-soft` | `rgba(226,91,47,.12)` | — | Active nav tint, selected sample stop |
+| `--danger` | `#e05243` | `--danger-text` `#f2a49b` | Critical, errors, destructive |
+| `--warning` | `#d9a441` | `--warning-text` `#eccb8b` | Warnings, hypothetical, triaged |
+| `--info` | `#78a7b3` | `--info-text` `#a9ccd5` | Informational, inferred, in remediation |
+| `--success` | `#82ad80` | `--success-text` `#b0d3ad` | Verified, resolved, online |
+| `--severity-high` | `#e98a5c` | — | High severity accent |
+| `--ring` | `rgba(226,91,47,.72)` | — | Focus ring |
+
+Each semantic color also has a `*-soft` variant at roughly 13% alpha for badge and alert backgrounds. `*-text` variants exist because the raw semantic colors are tuned for fills and borders, not for small text on dark stone.
+
+### Engine identities
+
+Each engine owns one muted accent plus a shared mono label and dot (`EngineTag`). The engine masthead (`EngineMasthead`) opens every engine workspace with a 3 px accent rule, a number (`01`–`04`), the engine name in display serif, a tagline, workspace-specific meta and an explicit evidence-model note.
+
+| Engine | Token | Value | Domain | Evidence model (shown in UI) |
+| --- | --- | --- | --- | --- |
+| VULNTRACE | `--engine-vulntrace` | `#e8754a` | Software supply chain | Live OSV.dev advisories matched to exact manifest versions |
+| PRIVILEGE | `--engine-privilege` | `#d9a441` | Identity and access | Uploaded access snapshot evaluated by documented rules; no live IdP |
+| ATTACKMAP | `--engine-attackmap` | `#78a7b3` | Infrastructure paths | Imported model plus explicit relationships; bounded modeled paths, no scanning |
+| GHOSTPRINT | `--engine-ghostprint` | `#8fb28c` | Digital exposure | Authorized imported observations, masked and rule-evaluated; no collection |
+
+### Typography and radius
+
+| Token | Value |
+| --- | --- |
+| `--font-display` | `'IBM Plex Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif` |
+| `--font-sans` | `'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif` |
+| `--font-mono` | `'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace` |
+| `--radius` / `--radius-sm` | `0.4rem` / `0.25rem` (Tailwind: `rounded-lg`, `rounded-md`, `rounded-sm`, `rounded-xl`) |
+
+`h1`, `h2`, `h3` default to Plex Serif with `-0.02em` tracking; buttons, inputs, badges and tables stay in Plex Sans; mono is used for ids, versions, overlines and technical labels. A global print stylesheet hides navigation and expands main content for reports.
+
+### Utilities (`@layer utilities`)
+
+| Class | Purpose |
+| --- | --- |
+| `.section-overline` / `.section-overline-quiet` | 10 px mono uppercase overline (primary / subtle) |
+| `.figure-display` | Large serif figure with lining tabular numerals |
+| `.tabular` | Tabular numerals |
+| `.paper-panel` | Ruled panel: strong border, top-light wash, panel shadow |
+| `.panel-quiet` | Low-contrast inset block for secondary information |
+| `.surface-gradient` | Restrained top-light wash |
+| `.surface-grid` | Fine dot field behind graph canvases and the landing hero |
+| `.rule-top`, `.editorial-rule` | Hairline / 2 px editorial top rules |
+| `.dialog-overlay`, `.dialog-content`, `.animate-rise` | Radix dialog overlay/content and entrance |
+| `.link-rule` | Print-like underline that grows on hover |
+| `.text-balance` | Balanced wrapping for display headings |
+| `.scrollbar-thin` / `.scrollbar-none` | Scrollbar treatment for nav strips and tables |
+| `.skeleton-shimmer` | Skeleton loading animation |
 
 ## 3. Semantics
 
@@ -44,30 +101,30 @@ Soft variants (`--danger-soft`, `--warning-soft`, `--info-soft`, `--success-soft
 
 | Severity | Color | Icon | Base points |
 | --- | --- | --- | --- |
-| Critical | Crimson (`danger/50` border + 15% fill) | Octagon alert | 70 |
-| High | Orange-red | Shield alert | 52 |
-| Medium | Amber | Triangle alert | 34 |
-| Low | Cyan | Circle alert | 18 |
-| Info | Graphite | Info | 6 |
+| Critical | `danger` fill / border, `danger-text` | Octagon alert | 70 |
+| High | `severity-high` | Shield alert | 52 |
+| Medium | `warning` | Triangle alert | 34 |
+| Low | `info` | Circle alert | 18 |
+| Info | Graphite (`subtle`) | Info | 6 |
 
-`SeverityBadge` shows label + icon (+ an optional score prop used in component tests). On real findings, advisory severity and risk priority are shown as two separate chips: `SeverityBadge` (advisory severity) and a neutral `Risk <score>` chip (risk priority score). `severityAccent(severity)` returns the left-edge stripe class used by `FindingCard`. Risk bands (from the risk assessment) use the same labels and colors as severity: critical ≥ 85, high ≥ 65, medium ≥ 40, low ≥ 20, info < 20.
+`SeverityBadge` shows label + icon. On real findings, advisory severity and risk priority are separate: `SeverityBadge` and a neutral `Risk <score>` chip. Risk bands use the same thresholds as the model: critical ≥ 85, high ≥ 65, medium ≥ 40, low ≥ 20, info < 20. Severity is never merged with the score.
 
 ### Verification (certainty)
 
-| Status | Knowledge | Variant | Visual |
+| Status | Knowledge | Tone | Icon |
 | --- | --- | --- | --- |
-| Verified | Fact | Green | `BadgeCheck` |
-| Inferred | Inference | Cyan | Flask icon |
-| Hypothetical | Hypothesis | Amber, **dashed border** | Dashed circle |
+| Verified | Fact | `success` | `BadgeCheck` |
+| Inferred | Inference | `info` | Flask |
+| Hypothetical | Hypothesis | `warning`, dashed border | Dashed circle |
 | Unverified | Hypothesis | Graphite | Shield-question |
 
 ### Workflow (`StatusIndicator`)
 
-Open (crimson dot), Triaged (amber), In remediation (cyan), Resolved (green), Accepted risk / False positive (graphite).
+Open (`danger` dot + `danger-text`), Triaged (`warning`), In remediation (`info`), Resolved (`success`), Accepted risk / False positive (graphite).
 
 ### Confidence
 
-`ConfidenceMeter` is a thin cyan bar with a percentage and a `role="meter"`. It is always visually separate from severity and uses a neutral informational tone, never danger colors.
+`ConfidenceMeter` is a thin `info` bar with a percentage and `role="meter"`. It is always separate from severity and never uses danger colors. Confidence never changes a risk score.
 
 ## 4. Components
 
@@ -75,76 +132,95 @@ Open (crimson dot), Triaged (amber), In remediation (cyan), Resolved (green), Ac
 
 | Component | Notes |
 | --- | --- |
-| `Button` | Variants: `default` (crimson), `secondary`, `outline`, `ghost`, `destructive`, `link`. Sizes: `sm`, `default`, `lg`, `icon`, `icon-sm`. Supports `asChild`. |
-| `Input`, `Textarea`, `Select`, `Label` | Graphite well fill, strong border, crimson-tinted focus ring, `aria-invalid` turns the border crimson. Select includes a custom chevron. |
-| `Card` (+ Header, Title, Description, Content, Footer) | Panel surface with inset highlight and soft shadow. |
-| `Badge` | Variants: `default`, `secondary`, `outline`, `danger`, `warning`, `info`, `success`. Uppercase 11px. |
-| `Table` (+ Header, Body, Row, Head, Cell, Caption) | Horizontal scroll wrapper, uppercase 11px headers, row hover. |
-| `Dialog` (+ Trigger, Content, Header, Footer, Title, Description, Close) | Radix dialog, blurred overlay, focus trap and Escape handling from Radix. Content is a single constrained grid column (`grid-cols-1`), so long ids/vectors wrap inside the panel on narrow screens; the close button has a visible bordered surface and a 40 px reserved header padding. |
-| `Alert` | `info`, `warning`, `danger`, `success` with matching icon and optional title. |
-| `Skeleton`, `Spinner`, `LoadingState` | Shimmer skeleton blocks; `LoadingState` announces via `role="status"`. |
-| `EmptyState`, `ErrorState` | Dashed empty panel with optional action; error panel with retry. |
+| `Button` | `default` (burnt orange with a subtle pressed state), `secondary`, `outline`, `ghost`, `destructive`, `link`; sizes `sm`, `default`, `lg`, `icon`, `icon-sm`; `asChild`. |
+| `Input`, `Textarea`, `Select`, `Label` | Stone well fill, strong border, primary-tinted focus ring, `aria-invalid` danger border. |
+| `Card` (+ Header, Title, Description, Content, Footer) | Stone panel with hairline border, soft top-light and panel shadow; tighter spacing than v1.0. |
+| `Badge` | `default`, `secondary`, `outline`, `danger`, `warning`, `info`, `success`; token text tones, small radius, caps. |
+| `Alert` | `info`, `warning`, `danger`, `success` with icon, token text colors and optional title. |
+| `Table` | Horizontal scroll wrapper, mono uppercase headers, ruled rows. |
+| `Dialog` | Radix dialog with `.dialog-overlay` blur, `.dialog-content` entrance, `shadow-float`, focus trap and Escape from Radix; single constrained grid column so long ids wrap at 390 px. |
+| `Skeleton`, `Spinner`, `LoadingState` | Shimmer blocks; `LoadingState` announces via `role="status"`. |
+| `EmptyState`, `ErrorState` | Dashed quiet panel with optional action; error panel with retry. |
+| `Editorial` (`SectionHeading`, `InlineStat`) | Section heading (overline + serif title + optional description) and inline label/figure stat used across pages. |
 
 ### Domain — `src/components/domain`
 
 | Component | Purpose |
 | --- | --- |
-| `SeverityBadge` | Severity label + icon + optional score |
-| `VerificationBadge` | Verification status with honest hover/expanded hint |
+| `EngineTag` | Engine dot (`--engine-*`) + mono label |
+| `EngineMasthead` | Editorial engine opening: accent rule, index, serif title, tagline, evidence-model note, meta row, action slot, optional children (sample pointer) |
+| `GuidedInvestigation` | Command Center's six-stop guided investigation linking a vulnerability finding, risky access, modeled path, exposure observation, cross-engine narrative and What-If scenario; buttons open the matching workspace |
+| `SeverityBadge`, `VerificationBadge` | Severity and verification labels with icons and honest hints |
 | `StatusIndicator`, `ToneIndicator` | Workflow status; generic live dot |
 | `ConfidenceMeter` | Confidence bar with meter semantics |
-| `FindingCard` | Finding summary: accent stripe, advisory severity badge, separate `Risk <score>` chip when an assessment exists, verification, status, title, description, source, entities, evidence count, time, confidence. Accepts `simulated` to show the "Simulated" tag |
-| `FindingDetailDrawer` | Full risk details dialog: triage control, why the finding exists (advisory, CVE, CVSS, severity source, dependency path, source link; for PRIVILEGE: rule, rules version, snapshot facts, inferred-risk notice and recommendation; for ATTACKMAP `attack_path`: potential-path notice, path rules version, entry/destination, modeled transitions with provenance, supporting findings, missing conditions), risk assessment (`RiskPanel` with breakdown and previous-score chip), asset context card with edit action, connected entities (asset, package, identity/role/permission, chains with lifecycle status and a note that a connected component is not a confirmed attack path), recommended remediation (path defensive options for ATTACKMAP), what-if simulation (VULNTRACE package findings only) and supporting evidence |
-| `EvidencePanel` | Provenance list: source link, record id, SHA-256 prefix, verification, collection time. Links pass through `safeExternalUrl` (only `https:`) and open with `rel="noreferrer noopener"`. Honest empty state |
-| `RiskPanel` | Score, risk band, verification, confidence, previous-score comparison chip when present, the full factor list with formula version and the step-by-step calculation breakdown (`buildRiskBreakdown`) |
-| `AssetContextDialog` | Edit criticality, environment, owner and persisted context for one asset (opened from a finding) or pick any asset first (opened from Exposure Center). Shows saved note, risk panel, assessment history and linked findings; saving recalculates and refreshes data |
-| `GraphContainer` | Cytoscape.js canvas with kind colors (service green, role purple, permission gold, package and identity tones), verification line styles, zoom/fit controls, legend, optional selection callback and optional "Simulated graph" label. Shared by Intelligence Graph and ATTACKMAP map; loaded through lazy chunks |
-| `DependencyGraph` | Lazy VULNTRACE dependency graph for one scan: search, vulnerable-only and direct-only toggles, breadth-first layout, truncation banner, node detail with dependency path, evidence edge count, advisories (safe URLs), fixed versions and linked finding buttons. Clearly labeled as dependency relationships, not attack paths |
-| `AuthPanel` | Sign-in and workspace registration for the Exposure Center and VULNTRACE |
-| `AppShell` | Sidebar (desktop) / compact icon bar (mobile), page header, API status, "P3 · VULNTRACE + PRIVILEGE + ATTACKMAP" badge, eight navigation items |
+| `FindingCard` | Accent stripe, severity badge, separate `Risk <score>` chip, verification, status, title, description, entities, evidence count, time, confidence; `simulated` tag when applicable |
+| `FindingDetailDrawer` | At-a-glance strip keeping severity, verification, confidence and risk priority distinct, followed by numbered sections: `01` why the finding exists, `02` why this priority (`RiskPanel`), `03` connected entities, `04` recommended remediation, `05` what-if simulation, `06` supporting evidence, plus triage, asset context and assessment history. Preserves engine-specific facts: VULNTRACE advisory/CVE/CVSS/path, PRIVILEGE rule/snapshot facts/inferred-risk notice, ATTACKMAP potential-path notice with transitions/provenance and missing conditions, GHOSTPRINT rule/masked observation/limits |
+| `EvidencePanel` | Provenance list: safe external source link, record id, SHA-256 prefix, verification, collection time; honest empty state |
+| `RiskPanel` | Score, band, verification, confidence, previous-score chip, factors and step-by-step breakdown with algorithm version |
+| `AssetContextDialog` | Edit criticality, environment, owner and context for one asset; shows saved note, risk panel, history and linked findings |
+| `GraphContainer` | Cytoscape canvas on the `.surface-grid` dot field with the warm palette: asset/info blue, service sage, identity gold, package stone, vulnerability vermilion, role muted violet, permission muted gold. Verification line styles: verified solid sage, inferred dashed blue, hypothetical dotted gold, unverified dashed stone. Zoom/fit, legend, optional selection callback and "Simulated graph" label |
+| `DependencyGraph` | Lazy VULNTRACE dependency graph with search, vulnerable-only and direct-only filters, node detail with path, advisories, fixed versions and linked findings; explicitly dependency relationships, not attack paths |
+| `AuthPanel` | Combined sign-in / create-workspace panel split layout on auth routes |
+| `AppShell` | Grouped sidebar shell (see §5) |
 
 ### Pages
 
-- **Overview** (`#/overview`): "One intelligence core for multiple exposure engines." Persisted metrics (open exposures, chains, assets, "Scans & imports" with engine-aware hint), "Open findings by engine" chips, severity and category distribution, highest-priority exposures with engine badges, latest activity (scan or import, engine-aware) and engine cards (VULNTRACE, PRIVILEGE, ATTACKMAP and GHOSTPRINT implemented). Engine cards fade in with a 40 ms stagger.
-- **VULNTRACE** (`#/vulntrace`): upload card, scan history, scan detail with coverage/warnings, metric tiles, tabs for Inventory, Graph (`DependencyGraph`) and Findings. On mobile the result tabs shorten without hiding functions.
-- **PRIVILEGE** (`#/privilege`): import card (JSON/CSV), rejection issue panel, import history and detail with coverage/counts/warnings, access model tabs (Users, Roles, Permissions, Assignments), findings list and rules card.
-- **ATTACKMAP** (`#/attackmap`): import card (JSON/CSV, accepted-formats details, rejection issues), import history and detail with coverage/counts/warnings/SHA-256, infrastructure map card (lazy `GraphContainer`, search, entity type, relationship type, internet-only and hide-isolated filters, node detail with model fields/provenance/evidence/findings), ranked potential paths list with score/severity/status/verification, path detail (score explanation and context, every transition with provenance and evidence, supporting findings with advisories/fixed versions, missing conditions, assumptions, defensive remediation actions with Simulate buttons, link to stored finding), what-if panel (Simulation only, before/after/eliminated/remaining, score changes, unresolved findings, assumptions), rules and limits card.
-- **Exposure Center** (`#/exposure`): ranked priority rows (risk score, risk band, engine badge, confidence, finding severity when it differs, chain/transitive/direct/correlated badges, verification, status), search, engine filter, risk/verification/status/type filters, "Group by asset" toggle, "Assets & context" dialog button, finding drawer and report export. Rows stack their score column on the right and wrap badges at 390 px without horizontal overflow.
-- **Intelligence Graph** (`#/graph`): stored entities and evidence-backed relationships, search, engine filter (VULNTRACE, PRIVILEGE, ATTACKMAP), entity type, relationship type and evidence status filters, hide-isolated toggle, selected-entity detail (verification, evidence counts, findings) and a cross-engine entities section that states a shared asset is not an attack path. ATTACKMAP potential paths are described as separate ranked paths, not exposure chains.
-- **Reports** (`#/reports`): full report view (executive summary, coverage, ATTACKMAP infrastructure inventory and coverage, potential attack paths, optional read-only simulation selector and labeled simulation section, priorities, assets, evidence, remediation, methodology, limitations) with `Download JSON` and `Download Markdown`.
+- **Landing** (`#/`): editorial hero with evidence-chain panel, four-step "For judges" strip, engine sections (Reads / Output), Intelligence Core pipeline and principles, seven-stop fictional `Guided investigation` tabs (Command Center, Vulnerability finding, Risky access, Modeled path, Digital exposure, Cross-engine narrative, What-if remediation) with previous/next, capabilities, "What is real, what is modeled" three-column disclosure (verified / inferred / simulated, OSV, no AI in product), principles and footer.
+- **Command Center** (`#/overview`): executive briefing. Paper-panel hero with four emphasis figures (`data-testid="cc-metrics"`, including `Active findings`), four quieter secondary stats, a "Most important exposure" spotlight when no filters are active, `GuidedInvestigation`, ruled coverage and limitations note, four engine summaries with accent bars, a filterable priority feed (ruled rows, serif rank, `EngineTag`, risk label), recent activity and "Do next". No overall security score is computed.
+- **VULNTRACE** (`#/vulntrace`): engine masthead, upload card (sample file pointer), scan history, scan detail with coverage/warnings, metric tiles and Inventory / Graph / Findings tabs.
+- **PRIVILEGE** (`#/privilege`): engine masthead, JSON/CSV import with rejection issues, history, access model tabs (Users, Roles, Permissions, Assignments), findings and rules.
+- **ATTACKMAP** (`#/attackmap`): engine masthead, model import, infrastructure map with filters and node detail, ranked potential paths, path detail (transitions, provenance, evidence, missing conditions, assumptions, defensive options), what-if panel and rules/limits.
+- **GHOSTPRINT** (`#/ghostprint`): engine masthead, observation import with local preview/validation/confirmation, exposure overview, findings, exposure details (observed / why it matters / known / uncertain / action), coverage/freshness and ruleset.
+- **Exposure Center** (`#/exposure`): summary panel ("One priority list across four engines") with workspace/role/model meta and toolbar actions, ranked priority rows, filters, "Group by asset", "Assets & context", finding drawer and JSON/Markdown export.
+- **Intelligence Graph** (`#/graph`): stored entities and evidence-backed relationships with search, engine/entity/relationship/evidence filters, hide-isolated toggle, selected-entity detail and a cross-engine entities section that states a shared asset is not an attack path.
+- **Exposure Narratives** (`#/narratives`): deterministic cross-engine narratives with steps, known/unknown facts, confidence, verification, actions and drill-down links.
+- **Remediation** (`#/remediation`): unified queue, detail form; closing a finding (`resolved`, `accepted_risk`, `false_positive`) requires an explicit confirmation step that explains loss of priority and possible ATTACKMAP reconciliation.
+- **What-If Studio** (`#/whatif`): three-step workflow rail (current state, proposed actions, simulated outcome), read-only warning, action picker, before/after comparison, affected chains/assets/paths, assumptions and reset.
+- **Reports** (`#/reports`): report masthead, section jump navigation (`Report sections`) and the full report sections (summary, distribution, coverage, infrastructure, digital exposure, priorities, potential paths, simulation, cross-engine, assets, evidence, remediation, methodology, limitations) with JSON/Markdown downloads and print CSS.
+- **Auth, legal, gate**: split auth layout, Privacy Policy, Terms of Service, guest gate.
 
-## 5. Layout
+## 5. Layout and shell
 
-- Max content width `max-w-6xl`, page padding `20px` mobile / `32px` desktop, section gap `24px` (`gap-6`).
-- Sidebar: 240 px, sticky, graphite darker than canvas (`#0a0c0f`). Active item: `surface-3` fill plus a 2 px crimson bar. Navigation is grouped into Command, Engines, Intelligence, Remediate and Tools. Mobile navigation uses a compact icon bar (`size-7` buttons, `gap-0.5`) that fits 390 px without horizontal overflow.
-- Cards in a grid: `gap-4`; two columns from `md` for engines and finding cards, four for status tiles.
-- Radii: 6 px controls, 8 px nested blocks, 10 px cards, 14 px dialogs.
+- Content width `max-w-6xl` (`1152px`); main padding `20px` mobile, `28px`/`32px` desktop.
+- **Desktop sidebar** (`lg` and up, ≥1024 px): 264 px sticky column on `--sidebar`, ruled right border. Brand block ("SURFACE" serif + mono descriptor), signed-in card (user name, role, "organization-scoped"), grouped navigation, and a footer with measured API status and risk model version. Groups:
+  - **Workspace** — Command Center
+  - **Engines** — VULNTRACE, PRIVILEGE, ATTACKMAP, GHOSTPRINT
+  - **Intelligence** — Exposure Center, Intelligence Graph, Exposure Narratives
+  - **Action** — Remediation, What-If Studio
+  - **Reporting** — Reports
+- Active navigation uses a primary-soft fill, a 2 px primary bar, primary icon and foreground text; inactive items are muted with a hover shift. `aria-current="page"` is set.
+- **Top bar**: breadcrumb (`<Group> / <Page>`, for example `ENGINES / VULNTRACE`; hidden below `lg`), API connection indicator, and the single account `<details>` menu showing the workspace name on every viewport (name, email, role, workspace, sign out; closes on Escape and outside click).
+- **Mobile navigation** (<1024 px): a horizontally scrollable strip named `Primary mobile` with group separators above the content; every destination stays reachable, nothing is hidden behind a collapsed menu. No horizontal page overflow at 375 px.
+- Headers: skip link, editorial page header with a mono group overline (`Workspace briefing`, `Engine workspace`, `Intelligence`, `Action workflow`, `Reporting`), serif `h1` equal to the page label and a contextual description. Engine pages keep the header and add `EngineMasthead` as the first content block.
+- Radii: 4 px controls, 6 px nested blocks, 6–10 px cards, 10 px dialogs.
+- Dialogs are single-column grids sized to the viewport with internal scroll.
 
 ## 6. Motion
 
-- Page change: 160 ms opacity + 4 px vertical fade (`AnimatePresence mode="wait"`).
-- Card hover (interactive only): 1 px lift, 150 ms.
-- Engine cards on Overview: 40 ms staggered entrance.
-- Live dot: slow ping only for `success`.
-- Reduced motion: all durations collapse to 0.01 ms via media query.
+- Route change: brief fade with the new page rising 4 px (`AnimatePresence` + `MotionConfig reducedMotion="user"`).
+- Dialogs: 160 ms overlay/content fade and 0.985 → 1 scale (`.dialog-content`).
+- Hover: 1 px lift or border/text color shift; nav and button transitions 150 ms.
+- Primary button has a 1 px pressed translate.
+- `prefers-reduced-motion: reduce` collapses all animation and transition durations to 0.01 ms and disables smooth scrolling; framer-motion is set to `reducedMotion="user"`. Nothing animates continuously except the live dot (`success` ping) and skeleton shimmer.
 
 ## 7. Accessibility
 
-- Focus is always visible (`:focus-visible` 2 px ring).
-- Icons are decorative unless they carry meaning; meaningful icons get labels or accompanying text.
-- Findings cards are keyboard operable (`role="button"`, Enter/Space) when selectable.
-- Status is not conveyed by color alone.
-- Dialog focus management comes from Radix.
+- Skip link to `#surface-main`; focus always visible with a 2 px primary ring and 2 px offset.
+- One `h1` per page, equal to the page label; sections use `h2`/`h3` in order. Dialog titles are display serif but remain Radix `DialogTitle`.
+- Landmarks: `<nav aria-label="Primary">`, `<nav aria-label="Primary mobile">`, `<nav aria-label="Report sections">`, `<main id="surface-main">`, `role="tablist"` for the landing's investigation stops with `aria-selected`/`aria-controls` and labelled panel; decorative numbers/cues are `aria-hidden` so tab names stay clean.
+- Status is never conveyed by color alone; severity and verification pair icon + label.
+- Controls keep text labels or `aria-label`; icon-only buttons carry labels. Findings cards are keyboard operable. Destructive/closing remediation updates require explicit confirmation.
+- Graph canvases are scrollable regions with text-based node detail panels and a legend; all information also exists in text form.
 
 ## 8. Rules for contributors
 
-1. Use tokens; do not hard-code hex values in components (the few accent shades for "high" severity live in `SeverityBadge`).
-2. Never present simulated data without the **Simulated** label. Keep fixtures in `src/fixtures/simulated.ts`.
+1. Use tokens; do not add new hex values in components. Graph canvas colors live in `graph-container.tsx` and are documented in §4.
+2. Never present simulated data without the **Simulated** label. Keep fixtures in `src/fixtures/simulated.ts` and out of organization APIs. The landing walkthrough is local, static and labelled fictional.
 3. A new security concept gets a label + icon + color mapping, documented here.
-4. Do not show a number unless the API measured it or the deterministic formula produced it.
-5. Prefer existing primitives. Add a new component only when two pages need it.
-6. Keep the distinction visible: advisory severity badge, separate risk-priority number/band chip, and confidence meter are never merged into one unlabeled figure.
-7. Dialogs and cards that contain long ids, hashes, URLs or CVSS vectors must allow them to wrap (`break-words`, `[overflow-wrap:anywhere]`, `break-all` for labels) and must not create page-level horizontal overflow at 390 px.
-8. Graph and chain wording must stay honest: dependency edges and connected components are not confirmed attack paths and are not exploitability analysis. ATTACKMAP potential paths always carry the potential-path disclaimer and never say verified or proof of compromise.
-9. PRIVILEGE entities use distinct colors in graphs: role purple, permission gold; service entities are green; a legend entry explains each color.
-10. Simulations are labeled "Simulation only" in the UI and report and never overwrite stored data. Imported model relationships are declared facts, not live-verified observations.
+4. Do not show a number unless the API measured it or the deterministic formula produced it. No overall security score.
+5. Prefer existing primitives and shared editorial components (`SectionHeading`, `InlineStat`, `EngineMasthead`, `EngineTag`) before adding new ones.
+6. Keep four concepts distinct: severity (impact), verification (certainty), confidence (evidence reliability) and risk priority (remediation heuristic). Confidence never changes a score or band; no score is a probability of compromise.
+7. Long ids, hashes, URLs and CVSS vectors must wrap (`break-words`, `[overflow-wrap:anywhere]`) and must not create page-level horizontal overflow at 375 px.
+8. Graph and chain wording stays honest: dependency edges and connected components are not confirmed attack paths; ATTACKMAP paths always carry the potential-path disclaimer and are never `verified`.
+9. Simulations are labelled "Simulation only" / "Simulated result" and never overwrite stored data. Imported model relationships are declared facts, not live-verified observations.
+10. New pages follow the page-header pattern (overline, serif `h1` equal to the navigation label, short description) and lazy-load through the router.

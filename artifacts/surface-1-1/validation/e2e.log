@@ -1,0 +1,27 @@
+[WebServer] (node:27368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 19 tests using 2 workers
+
+  ok  1 [chromium] › e2e\auth.spec.ts:31:3 › SURFACE authentication, route protection and organization isolation › public pages are open, protected routes gate access and protected APIs reject guests (1.2s)
+  ok  2 [chromium] › e2e\auth.spec.ts:68:3 › SURFACE authentication, route protection and organization isolation › registration validates input, persists the server session, rejects duplicates, signs out and signs back in (3.6s)
+  ok  3 [chromium] › e2e\auth.spec.ts:128:3 › SURFACE authentication, route protection and organization isolation › two browser organizations stay isolated in the UI and by direct object ID (2.7s)
+  ok  5 [chromium] › e2e\journey.spec.ts:178:3 › SURFACE P1 VULNTRACE journey › rejects a malformed manifest in the browser and shows the reason (1.2s)
+  ok  4 [chromium] › e2e\journey.spec.ts:11:3 › SURFACE P1 VULNTRACE journey › register → upload lockfile → scan → findings → evidence → risk → what-if → triage → export → overview (9.1s)
+  ok  6 [chromium] › e2e\p2.spec.ts:74:3 › SURFACE P2 PRIVILEGE and unified intelligence › PRIVILEGE import → access model → unified exposure → asset context → reports → graph (10.3s)
+  ok  7 [chromium] › e2e\p2.spec.ts:255:3 › SURFACE P2 PRIVILEGE and unified intelligence › VULNTRACE and PRIVILEGE findings are examined together across Exposure Center, reports and graph (8.0s)
+  ok  8 [chromium] › e2e\p2.spec.ts:346:3 › SURFACE P2 PRIVILEGE and unified intelligence › mobile layout (390×844) stays usable on all P2 pages (7.0s)
+  ok 10 [chromium] › e2e\p3.spec.ts:325:3 › SURFACE P3 ATTACKMAP › re-import updates the model safely and CSV models are validated (2.1s)
+  ok 11 [chromium] › e2e\p3.spec.ts:386:3 › SURFACE P3 ATTACKMAP › mobile layout (390×844) stays usable across ATTACKMAP pages (5.8s)
+  ok  9 [chromium] › e2e\p3.spec.ts:84:3 › SURFACE P3 ATTACKMAP › register → imports → potential paths with VULNTRACE/PRIVILEGE evidence → what-if → reports → graph (16.6s)
+  ok 13 [chromium] › e2e\p4.spec.ts:252:3 › SURFACE P4 GHOSTPRINT › re-import updates findings in place, accepts CSV and reports partial empty-safe states (2.5s)
+  ok 12 [chromium] › e2e\p4.spec.ts:49:3 › SURFACE P4 GHOSTPRINT › register → import observations → findings and evidence → asset and graph → Exposure Center → reports (10.9s)
+  ok 15 [chromium] › e2e\p4.spec.ts:378:3 › SURFACE P4 GHOSTPRINT › a rejected import preserves existing observations, findings and the last successful summary (2.2s)
+  ok 14 [chromium] › e2e\p4.spec.ts:293:3 › SURFACE P4 GHOSTPRINT › partial DNS import does not resolve out-of-scope findings and reports disclose the assessed scope (3.9s)
+  ok 17 [chromium] › e2e\smoke.spec.ts:8:3 › SURFACE smoke › public landing page renders first for unauthenticated visitors (699ms)
+  ok 18 [chromium] › e2e\smoke.spec.ts:27:3 › SURFACE smoke › removed design route opens the Command Center and has no Design system tab (746ms)
+  ok 19 [chromium] › e2e\smoke.spec.ts:41:3 › SURFACE smoke › exposure center asks for sign-in, registers a workspace and shows an honest empty state (1.1s)
+  ok 16 [chromium] › e2e\p4.spec.ts:418:3 › SURFACE P4 GHOSTPRINT › mobile layout (390×844) stays usable across GHOSTPRINT, graph, reports and Exposure Center (6.9s)
+
+  19 passed (57.9s)
+E2E_EXIT=0

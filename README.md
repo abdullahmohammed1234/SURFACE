@@ -20,9 +20,22 @@ P5 turns the four engines into one cohesive product. The public landing page (`#
 - **Executive Intelligence Report** (`#/reports`): preserves the existing 10-section server report, adds a live cross-engine intelligence section, and provides print/Save PDF through print CSS.
 - **Remediation Command Center** (`#/remediation`): unified filterable/sortable/groupable queue, finding detail, existing status transitions, notes, audit history, role restrictions and existing ATTACKMAP reconciliation. APIs: `GET /api/v1/remediation/queue`, `GET /api/v1/findings/:id/remediation`, `POST /api/v1/findings/:id/remediation/notes`; triage accepts an optional note. Migration 6 adds `finding_remediation_notes`.
 - **What-If Studio** (`#/whatif`): add multiple supported read-only remediation actions, compare before/after risk, affected findings/assets/paths and explanations, remove/reset. Session-scoped and clearly simulated; it never mutates persisted findings, assets, evidence or reconciliation. API: `POST /api/v1/what-if/studio`.
-- **Visual design**: graphite/stone surfaces with a burnt orange/vermilion accent, locally bundled IBM Plex Serif/Sans/Mono, compact grouped top navigation, responsive mobile navigation, focus states and reduced-motion support.
+- **P5.1 visual foundation**: graphite/stone surfaces with a burnt orange/vermilion accent, locally bundled IBM Plex Serif/Sans/Mono. The P0–P2 "Design system" page was removed in P5.1; component specimens are covered by tests and documented in [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 
-See [docs/P5_SUBMISSION.md](docs/P5_SUBMISSION.md) for the competition package, demo script, known limitations and screenshot checklist. The final genuine screenshot set and visual QA record are in [artifacts/p5-final/visual-qa.md](artifacts/p5-final/visual-qa.md) and `artifacts/p5-final/screenshots/`. The fictional sample demo on the landing page is isolated from organization data and never calls authenticated APIs.
+## SURFACE 1.1 — editorial transformation and judge experience (current)
+
+SURFACE 1.1 is an additive refinement of P5.1. The four engines, Intelligence Core, `surface-risk-0.2` formula, engine rules, migrations 1–6, authentication, organization isolation and security controls are unchanged.
+
+- **Design system:** warm graphite/stone surfaces with hairline editorial rules, burnt orange/vermilion accent, IBM Plex Serif for display, IBM Plex Sans for interface and IBM Plex Mono for technical data, tokenized semantic and engine colors, restrained motion with reduced-motion support. See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+- **Shell and navigation:** grouped sticky sidebar (Workspace, Engines, Intelligence, Action, Reporting), top bar with breadcrumb, API status and one account menu, mobile scroll strip with group separators, editorial page headers, and a shared `EngineMasthead` on every engine workspace.
+- **Command Center:** executive-briefing layout with four emphasis figures, a "Most important exposure" spotlight, a `GuidedInvestigation` panel, coverage/limitations note, four engine summaries, filterable priority feed, recent activity and next steps. No overall security score is computed.
+- **Finding detail, graph and workflows:** at-a-glance strip keeping severity, verification, confidence and risk priority distinct; numbered finding sections; graph palette and verification line styles on a dot grid; three-step What-If framing; explicit confirmation before closing a finding in Remediation; report section jump navigation.
+- **Judge onboarding:** the public landing page (`#/`) has an editorial hero, a four-step "For judges" strip, four engines, the Intelligence Core and a seven-stop, clearly fictional `Guided investigation` that calls no authenticated APIs. [docs/JUDGE_GUIDE.md](docs/JUDGE_GUIDE.md) is the short path for judges.
+- **Sample files:** `docs/examples/vulntrace-demo-package-lock.json`, `docs/examples/privilege-demo.json`, `docs/examples/attackmap-model.json` / `.csv` and `docs/examples/ghostprint-demo.json` / `.csv`.
+- **Visual QA:** [artifacts/surface-1-1/visual-qa.md](artifacts/surface-1-1/visual-qa.md), screenshots in `artifacts/surface-1-1/screenshots/`, full 15-route × 5-viewport matrix in `artifacts/surface-1-1/visual-matrix/`. That capture used a local mock OSV server against workspace data seeded through real API endpoints; the mock use is disclosed in the QA record.
+- **AI disclosure:** the `GeminiExplanationProvider` class and grounding checks exist server-side, but no API route, UI control or report calls them. Cross-engine narratives and all product text are deterministic.
+
+See [docs/P5_SUBMISSION.md](docs/P5_SUBMISSION.md) for the competition package, demo script, AI/OSV disclosure and known limitations.
 
 > **P4 status.** Four engines now feed one Intelligence Core and one Exposure Center. GHOSTPRINT validates authorized JSON/CSV organizational exposure observation bundles (public information, domain/email configuration, metadata/documents, digital footprint), stores masked observations transactionally, evaluates 12 documented rules (`ghostprint-rules-0.1`), creates inferred findings with traceable evidence and provenance, and contributes to the shared risk, graph, Exposure Center, finding drawer and report systems. The P1–P3 engines and slices remain in place.
 >
@@ -73,7 +86,7 @@ surface/
 │  │  │  ├─ audit/             Append-only audit log
 │  │  │  ├─ config/            Zod-validated environment configuration
 │  │  │  ├─ core/              Intelligence Core, chains, risk service, repositories
-│  │  │  ├─ db/                SQLite helpers, schema, numbered migrations (1–5)
+│  │  │  ├─ db/                SQLite helpers, schema, numbered migrations (1–6)
 │  │  │  ├─ engines/           registry, VULNTRACE, PRIVILEGE, ATTACKMAP, GHOSTPRINT (parser, rules/paths, ids, engine, service)
 │  │  │  ├─ middleware/        Auth, origin/CSRF guard, rate limits, CSP/HSTS, errors
 │  │  │  ├─ modules/           Assets, VULNTRACE repository, PRIVILEGE repository, ATTACKMAP repository/service, GHOSTPRINT repository, scan graph
@@ -182,7 +195,7 @@ All routes are under `/api/v1`. Unless marked public, routes require a session c
 | GET | `/findings` | `findings:read` | Normalized findings with filters `severity`, `verification`, `status`, `engine`, `q`, `limit`; closed findings carry `assessment: null` |
 | GET | `/findings/:id` | `findings:read` | Finding detail: evidence, latest assessment, OSV record (if any), relationships, asset, asset assessment history and chains |
 | GET | `/evidence/:id` | `findings:read` | One evidence record with provenance |
-| PATCH | `/findings/:id/triage` | `findings:triage` | Body `{ status }`; recalculates persisted risk and returns the finding and current assessment |
+| PATCH | `/findings/:id/triage` | `findings:triage` | Body `{ status, note? }`; recalculates persisted risk, stores an optional remediation note and returns the finding and current assessment |
 | GET | `/exposure-chains` | `findings:read` | Stored exposure chains |
 | GET | `/graph` | `findings:read` | Graph read model; nodes include the engines that reported findings on each entity |
 | GET | `/priorities` | `findings:read` | Ranked open exposures. `severity` filters the **risk band**; also `verification`, `status`, `engine` (chains match when any member finding comes from that engine), `q`, `limit` |
@@ -198,10 +211,10 @@ All routes are under `/api/v1`. Unless marked public, routes require a session c
 | --- | --- | --- |
 | Shared | `npm test` | Domain keys, dedup/correlation, scoring determinism, confidence separation, asset/chain scoring, correlation collapse, what-if, risk calculation breakdown, P2/P3 report fields/sections, AI grounding |
 | API | `npm test` | Lockfile/manifest parsing, OSV client, CVSS normalization, Intelligence Core ingest and dedup, migrations (P0 → P1 → P2 → P3 → P4), risk transparency and asset context recalculation, PRIVILEGE parser/normalization/rules/provenance/API journey/stale resolution, ATTACKMAP parser/CSV/path algorithm (depth, cycles, dedup, limits, performance)/cross-engine evidence/what-if immutability/reports/authorization, GHOSTPRINT parser/CSV/domain normalization/spoof and duplicate rejection/limits/PII masking/ruleset metadata/API journey/repeated-import lifecycle/transaction rollback/cross-engine exact mapping/isolation/what-if immutability/report JSON and Markdown, cross-engine graph/reports/unified priorities, security (CSP, HSTS, rate limits, upload policy, cross-org isolation, viewer role). Live OSV test skipped unless `RUN_LIVE_OSV=1` |
-| Web | `npm test` | Shared UI components, risk breakdown and previous-score comparison, safe external URLs, PRIVILEGE finding presentation, asset context dialog save flow |
-| E2E | `npm run test:e2e` | Playwright: smoke checks, the P1 VULNTRACE journey, P2 PRIVILEGE + unified exposure + asset context + reports + graph journey, cross-engine journey, the P3 ATTACKMAP journey (VULNTRACE + PRIVILEGE → model import → potential paths → evidence → what-if → reports → graph), the P4 GHOSTPRINT journey (register → preview/confirm fictional observations → partial coverage → findings and masked evidence → mapped asset and graph overlap → Exposure Center → reports), CSV/re-import validation, and 390×844 mobile passes, against a local mock OSV server. Screenshots are written to `docs/screenshots/` |
+| Web | `npm test` | Shared UI components, risk breakdown and previous-score comparison, safe external URLs, PRIVILEGE finding presentation, asset context dialog save flow, Command Center and landing page (P5), GHOSTPRINT page and finding drawer |
+| E2E | `npm run test:e2e` | Playwright (19 tests, 2 workers): smoke checks including the removed Design route, auth/route protection/organization isolation, the P1 VULNTRACE journey, P2 PRIVILEGE + unified exposure + asset context + reports + graph journey, cross-engine journey, the P3 ATTACKMAP journey (VULNTRACE + PRIVILEGE → model import → potential paths → evidence → what-if → reports → graph), the P4 GHOSTPRINT journey (register → preview/confirm fictional observations → partial coverage → findings and masked evidence → mapped asset and graph overlap → Exposure Center → reports), CSV/re-import validation, and 390×844 mobile passes, against a local mock OSV server. GHOSTPRINT desktop/mobile screenshots are written to `docs/screenshots/` by this spec |
 
-Delivery counts are recorded in the P2 report; counts change as tests are added.
+Verified test counts for SURFACE 1.1 (last full run): shared **25 passed**; API **172 passed + 1 skipped** (`osv.live.test.ts`, opt-in live OSV); web **42 passed**; Playwright E2E **19 passed**. ESLint reports 0 errors and 3 pre-existing `react-refresh/only-export-components` warnings. Counts change as tests are added.
 
 ## Documentation
 
@@ -211,13 +224,16 @@ Delivery counts are recorded in the P2 report; counts change as tests are added.
 - [Engine contracts](docs/ENGINE_CONTRACTS.md)
 - [VULNTRACE](docs/VULNTRACE.md)
 - [PRIVILEGE](docs/PRIVILEGE.md)
-- [ATTACKMAP](docs/ATTACKMAP.md) and [sample model files](docs/examples/)
+- [ATTACKMAP](docs/ATTACKMAP.md) and [sample model files](docs/examples/attackmap-model.json)
 - [GHOSTPRINT](docs/GHOSTPRINT.md) and [fictional observation samples](docs/examples/ghostprint-demo.json)
+- Sample files for all engines: `docs/examples/vulntrace-demo-package-lock.json`, `docs/examples/privilege-demo.json`, `docs/examples/attackmap-model.json` / `.csv`, `docs/examples/ghostprint-demo.json` / `.csv`
 - [Security model](docs/SECURITY_MODEL.md)
+- [Judge guide](docs/JUDGE_GUIDE.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
 - [P5 submission package, demo script and limitations](docs/P5_SUBMISSION.md)
-- [P5.1 visual QA record and screenshot inventory](artifacts/p5-final/visual-qa.md)
+- [SURFACE 1.1 visual QA record and screenshot inventory](artifacts/surface-1-1/visual-qa.md) (current)
+- [P5.1 visual QA record](artifacts/p5-final/visual-qa.md) (superseded, kept for history)
 
 ## Honesty rules
 
@@ -228,7 +244,7 @@ Delivery counts are recorded in the P2 report; counts change as tests are added.
 5. When an advisory states no severity, SURFACE uses a conservative medium rating, lowers confidence to 80% and labels the assumption.
 6. PRIVILEGE rules never assert that a permission is unnecessary without business context. Every recommendation asks the role or policy owner to confirm the change. SURFACE does not connect to a live identity provider.
 7. Dependency graphs and exposure chains are stored dependency/relationship paths or connected components. They are not confirmed attack paths or exploitability analysis. ATTACKMAP potential paths are modeled from explicit imported relationships and linked findings; they are always `inferred` or `hypothetical`, never `verified`, and never prove compromise. Missing relationships are not proof that a relationship does not exist.
-8. Demo fixtures are hand-written and labeled "Simulated" in the UI; the mock OSV server is used only by automated tests.
+8. Demo fixtures are hand-written and labeled "Simulated" in the UI. The mock OSV server is used only by automated tests and the disclosed visual QA capture, never by the running product.
 9. AI explanations cite only supplied evidence and are marked ungrounded when they cite anything else. AI never creates findings or changes scores.
 10. Engines never scan targets that are not in an explicitly authorized scope.
 11. GHOSTPRINT analyzes only authorized imported observations. It never scans, crawls, enumerates people or collects credentials. A missing record is a coverage gap, not a finding, unless the observation records a verified absence; a public contact, document or permissive DNS configuration is not proof of compromise or successful spoofing. Contact values are masked before storage.

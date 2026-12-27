@@ -175,17 +175,36 @@ export function WhatIfPage() {
   if (loadError) return <ErrorState title="What-If Studio is not available" message={loadError} onRetry={() => void load()} />;
 
   return (
-    <div className="flex flex-col gap-5" data-testid="whatif-page">
+    <div className="flex flex-col gap-6" data-testid="whatif-page">
+      <ol className="grid gap-px border border-border bg-border sm:grid-cols-3" aria-label="What-If workflow">
+        {[
+          ['01', 'Current state', 'The workspace as stored today. Nothing on this page changes it.'],
+          ['02', 'Proposed actions', 'Stack up to 20 supported remediation actions from findings, assets and modeled paths.'],
+          ['03', 'Simulated outcome', 'Compare before and after risk, chains, assets and potential paths.'],
+        ].map(([step, title, copy]) => (
+          <li key={step} className="flex flex-col gap-1 bg-card px-4 py-3.5">
+            <span className="flex items-baseline gap-2">
+              <span className="figure-display text-xl leading-none text-primary">{step}</span>
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{title}</span>
+            </span>
+            <span className="text-[11px] leading-relaxed text-subtle">{copy}</span>
+          </li>
+        ))}
+      </ol>
+
       <Alert variant="warning" title="Read-only simulation">
         Scenarios are session-scoped and never persisted. Running a simulation does not change findings, assets, relationships, evidence history or risk
         assessments, does not mark anything resolved and does not trigger ATTACKMAP reconciliation.
       </Alert>
 
       <section className="flex flex-col gap-3">
-        <div>
-          <h2 className="font-display text-xl font-medium">Scenario workspace</h2>
-          <p className="text-[12px] text-muted-foreground">Add one or more supported remediation actions, then compare the current state with the simulated state.</p>
+        <div className="flex items-baseline gap-2.5 border-b border-rule pb-2.5">
+          <span aria-hidden="true" className="tabular font-mono text-[10px] font-medium text-primary">01–02</span>
+          <h2 className="font-display text-2xl font-medium leading-tight">Scenario workspace</h2>
         </div>
+        <p className="max-w-3xl text-[12px] leading-relaxed text-muted-foreground">
+          Add one or more supported remediation actions, then compare the current state with the simulated state.
+        </p>
         <Card className="flex flex-col gap-3 p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
             <label className="flex min-w-0 flex-1 flex-col gap-1">
@@ -251,15 +270,16 @@ export function WhatIfPage() {
 
       {result ? (
         <section className="flex flex-col gap-4" data-testid="whatif-results">
-          <div className="flex flex-wrap items-center gap-2 border-b border-border pb-2">
+          <div className="flex flex-wrap items-center gap-2 border-b border-rule pb-2.5">
+            <span aria-hidden="true" className="tabular font-mono text-[10px] font-medium text-primary">03</span>
             <Badge variant="warning">Simulated result</Badge>
             <span className="font-mono text-[10px] text-subtle">generated {result.generatedAt} · no stored data changed</span>
           </div>
 
           <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             <Figure label="Actions simulated" value={result.actions.length} />
-            <Figure label="Open findings" value={result.risk ? `${result.risk.before.items.length} → ${result.risk.after.items.length}` : 'Not modeled for these actions'} />
-            <Figure label="Total risk score" value={result.risk ? `${result.risk.before.totalScore} → ${result.risk.after.totalScore}` : 'Unchanged by model'} />
+            <Figure label="Findings + chains" value={result.risk ? `${result.risk.before.items.length} → ${result.risk.after.items.length}` : 'Not modeled for these actions'} />
+            <Figure label="Total priority score" value={result.risk ? `${result.risk.before.totalScore} → ${result.risk.after.totalScore}` : 'Unchanged by model'} />
             <Figure label="Potential paths" value={result.paths ? `${result.paths.before.paths.length} → ${result.paths.after.paths.length}` : 'Not simulated'} />
           </div>
 

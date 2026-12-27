@@ -269,6 +269,7 @@ function RemediationDetailPanel({ findingId, onChanged, refreshTick }: { finding
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [confirmClose, setConfirmClose] = useState<string | null>(null);
   const [localTick, setLocalTick] = useState(0);
 
   const load = useCallback(async () => {
@@ -291,25 +292,18 @@ function RemediationDetailPanel({ findingId, onChanged, refreshTick }: { finding
     void load();
   }, [load, refreshTick, localTick]);
 
-  async function handleSave(event: FormEvent) {
-    event.preventDefault();
-    if (!detail) return;
+  async function submitSave(trimmed: string, statusUnchanged: boolean) {
     setSaving(true);
     setSaveError(null);
     setSuccess(null);
-    const trimmed = note.trim();
-    if (status === detail.finding.status && !trimmed) {
-      setSaveError('Change the status or add a remediation note before saving.');
-      setSaving(false);
-      return;
-    }
     try {
       await apiFetch(`/findings/${encodeURIComponent(findingId)}/triage`, {
         method: 'PATCH',
         body: JSON.stringify({ status, ...(trimmed ? { note: trimmed } : {}) }),
       });
       setNote('');
-      setSuccess(status === detail.finding.status ? 'Note recorded.' : `Status updated to ${titleCase(status)}${trimmed ? ' with a note' : ''}.`);
+      setConfirmClose(null);
+      setSuccess(statusUnchanged ? 'Note recorded.' : `Status updated to ${titleCase(status)}${trimmed ? ' with a note' : ''}.`);
       setLocalTick((t) => t + 1);
       onChanged();
     } catch (err) {
@@ -317,6 +311,26 @@ function RemediationDetailPanel({ findingId, onChanged, refreshTick }: { finding
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handleSave(event: FormEvent) {
+    event.preventDefault();
+    if (!detail) return;
+    setSaveError(null);
+    setSuccess(null);
+    const trimmed = note.trim();
+    if (status === detail.finding.status && !trimmed) {
+      setSaveError('Change the status or add a remediation note before saving.');
+      return;
+    }
+    // Closing a finding changes open risk priority and can reconcile ATTACKMAP paths.
+    // Ask for an explicit second click before the request is sent.
+    const closing = ['resolved', 'accepted_risk', 'false_positive'].includes(status) && status !== detail.finding.status;
+    if (closing && confirmClose !== status) {
+      setConfirmClose(status);
+      return;
+    }
+    await submitSave(trimmed, status === detail.finding.status);
   }
 
   if (loading && !detail) return <Card><LoadingState label="Loading finding remediation detail" rows={5} /></Card>;
@@ -413,27 +427,46 @@ function RemediationDetailPanel({ findingId, onChanged, refreshTick }: { finding
           <>
             <label className="flex flex-col gap-1">
               <span className="text-[10px] uppercase tracking-[0.08em] text-subtle">Status</span>
-              <Select aria-label="Remediation status" value={status} onChange={(e) => setStatus(e.target.value)}>
+              <Select aria-label="Remediation status" value={status} onChange={(e) => { setStatus(e.target.value); setConfirmClose(null); }}>
                 {STATUSES.map((s) => <option key={s} value={s}>{titleCase(s)}</option>)}
               </Select>
             </label>
             <label className="flex flex-col gap-1">
               <span className="text-[10px] uppercase tracking-[0.08em] text-subtle">Remediation note (optional)</span>
-              <Textarea aria-label="Remediation note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={2000} placeholder="Record the decision, owner, ticket or verification detail…" />
+              <Textarea aria-label="Remediation note" value={note} onChange={(e) => { setNote(e.target.value); setConfirmClose(null); }} maxLength={2000} placeholder="Record the decision, owner, ticket or verification detail…" />
             </label>
             {saveError ? <Alert variant="danger" title="Update failed">{saveError}</Alert> : null}
             {success ? <Alert variant="success" title="Remediation updated"><span className="flex items-center gap-1.5"><CheckCircle2 className="size-3.5" aria-hidden="true" />{success}</span></Alert> : null}
-            <div className="flex flex-wrap gap-2">
-              <Button type="submit" size="sm" disabled={saving}>
-                {saving ? <Spinner /> : <CheckCircle2 aria-hidden="true" />}
-                Save remediation update
-              </Button>
-              {(['triaged', 'in_remediation', 'resolved'] as const).map((quick) => (
-                <Button key={quick} type="button" size="sm" variant="outline" disabled={saving || (status === quick && !note.trim())} onClick={() => setStatus(quick)}>
-                  {titleCase(quick)}
+            {confirmClose === status ? (
+              <div role="group" aria-label="Confirm closing finding" className="rounded-md border border-warning/40 bg-warning-soft/50 p-3">
+                <p className="text-[12px] font-medium text-foreground">Close this finding as {titleCase(status)}?</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                  This removes it from open risk priority and may trigger ATTACKMAP path reconciliation. The change is written to the audit log and
+                  kept in history.
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  <Button type="button" size="sm" disabled={saving} onClick={() => void submitSave(note.trim(), false)}>
+                    {saving ? <Spinner /> : <CheckCircle2 aria-hidden="true" />}
+                    Confirm &amp; save
+                  </Button>
+                  <Button type="button" size="sm" variant="outline" disabled={saving} onClick={() => setConfirmClose(null)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                <Button type="submit" size="sm" disabled={saving}>
+                  {saving ? <Spinner /> : <CheckCircle2 aria-hidden="true" />}
+                  Save remediation update
                 </Button>
-              ))}
-            </div>
+                {(['triaged', 'in_remediation', 'resolved'] as const).map((quick) => (
+                  <Button key={quick} type="button" size="sm" variant="outline" disabled={saving || (status === quick && !note.trim())} onClick={() => { setStatus(quick); setConfirmClose(null); }}>
+                    {titleCase(quick)}
+                  </Button>
+                ))}
+              </div>
+            )}
             <p className="text-[11px] leading-relaxed text-subtle">Status changes are recorded in the audit log. Resolving or reopening a supporting VULNTRACE or PRIVILEGE finding may trigger ATTACKMAP path reconciliation.</p>
           </>
         )}

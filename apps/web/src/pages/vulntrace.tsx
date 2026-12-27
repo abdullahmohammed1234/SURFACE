@@ -21,6 +21,7 @@ import { LoadingState, Spinner } from '@/components/ui/skeleton';
 import { EmptyState, ErrorState } from '@/components/ui/states';
 import { AuthPanel } from '@/components/domain/auth-panel';
 import { FindingCard } from '@/components/domain/finding-card';
+import { EngineMasthead } from '@/components/domain/engine-masthead';
 import { FindingDetailDrawer } from '@/components/domain/finding-detail';
 import { SeverityBadge } from '@/components/domain/severity-badge';
 import { ScanStatusBadge } from '@/components/domain/status-indicator';
@@ -241,24 +242,36 @@ export function VulntracePage({
   }, {});
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Workspace: <span className="text-foreground">{session.me.organization.name}</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Engine: <span className="font-mono text-foreground">vulntrace</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Source of truth: <span className="text-foreground">OSV.dev</span>
-          </span>
-        </div>
-        <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={detailLoading}>
-          <RefreshCw className={cn(detailLoading && 'animate-spin')} aria-hidden="true" />
-          Refresh
-        </Button>
-      </div>
+    <div className="flex flex-col gap-6">
+      <EngineMasthead
+        engine="vulntrace"
+        description="Upload a package-lock.json (v1–v3) or a pinned package.json. VULNTRACE checks every exact package version against OSV.dev and keeps the manifest, dependency path and advisory evidence for each finding."
+        meta={
+          <>
+            <span>
+              Workspace <span className="text-foreground">{session.me.organization.name}</span>
+            </span>
+            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span>
+              Source of truth <span className="text-foreground">OSV.dev</span>
+            </span>
+            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span>
+              Runs <span className="tabular text-foreground">{scans.length}</span>
+            </span>
+          </>
+        }
+        action={
+          <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={detailLoading}>
+            <RefreshCw className={cn(detailLoading && 'animate-spin')} aria-hidden="true" />
+            Refresh
+          </Button>
+        }
+      >
+        <p className="text-[11px] text-subtle">
+          Fictional sample manifest: <span className="font-mono text-muted-foreground">docs/examples/vulntrace-demo-package-lock.json</span>
+        </p>
+      </EngineMasthead>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         {/* Upload */}

@@ -5,15 +5,17 @@ import type { VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-150 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] hover:bg-primary-hover',
-        secondary: 'bg-surface-2 text-foreground border border-border-strong hover:bg-surface-3',
-        outline: 'border border-border-strong bg-transparent text-foreground hover:bg-surface-2',
+        default:
+          'border border-primary bg-primary text-primary-foreground shadow-[0_1px_0_rgba(255,255,255,0.16)_inset,0_10px_24px_-14px_rgba(226,91,47,0.75)] hover:border-primary-hover hover:bg-primary-hover active:translate-y-px',
+        secondary:
+          'border border-border-strong bg-surface-2 text-foreground hover:border-subtle hover:bg-surface-3 active:translate-y-px',
+        outline: 'border border-border-strong bg-transparent text-foreground hover:border-subtle hover:bg-surface-2 active:translate-y-px',
         ghost: 'text-muted-foreground hover:bg-surface-2 hover:text-foreground',
-        destructive: 'bg-danger text-white hover:brightness-110',
+        destructive: 'bg-danger text-[#1c0b08] hover:brightness-110 active:translate-y-px',
         link: 'text-info underline-offset-4 hover:underline',
       },
       size: {

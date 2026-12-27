@@ -19,6 +19,7 @@ import { Input, Select } from '@/components/ui/input';
 import { LoadingState, Spinner } from '@/components/ui/skeleton';
 import { EmptyState, ErrorState } from '@/components/ui/states';
 import { AuthPanel } from '@/components/domain/auth-panel';
+import { EngineMasthead } from '@/components/domain/engine-masthead';
 import { FindingDetailDrawer } from '@/components/domain/finding-detail';
 import { SeverityBadge } from '@/components/domain/severity-badge';
 import { ScanStatusBadge, StatusIndicator, VerificationBadge } from '@/components/domain/status-indicator';
@@ -459,24 +460,36 @@ export function GhostprintPage({ onSessionChange }: { onSessionChange: (signedIn
   const confidenceTotal = Math.max(1, confidenceEntries.reduce((sum, [, value]) => sum + value, 0));
 
   return (
-    <div className="flex min-w-0 flex-col gap-5" data-testid="ghostprint-page">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Workspace: <span className="text-foreground">{session.me.organization.name}</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Engine: <span className="font-mono text-foreground">ghostprint</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Ruleset: <span className="font-mono text-foreground">{model?.rules.version ?? 'ghostprint-rules-0.1'}</span>
-          </span>
-        </div>
-        <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={loading}>
-          <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} aria-hidden="true" />
-          Refresh
-        </Button>
-      </div>
+    <div className="flex min-w-0 flex-col gap-6" data-testid="ghostprint-page">
+      <EngineMasthead
+        engine="ghostprint"
+        description="Import an authorized JSON or CSV observation bundle covering public information, domain and email configuration, document metadata and digital footprint. SURFACE stores masked observations, evaluates documented rules and shows what was not assessed. It never scans, crawls or collects externally."
+        meta={
+          <>
+            <span>
+              Workspace <span className="text-foreground">{session.me.organization.name}</span>
+            </span>
+            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span>
+              Ruleset <span className="font-mono text-foreground">{model?.rules.version ?? 'ghostprint-rules-0.1'}</span>
+            </span>
+            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span>
+              Source <span className="text-foreground">authorized observations · masked</span>
+            </span>
+          </>
+        }
+        action={
+          <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={loading}>
+            <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} aria-hidden="true" />
+            Refresh
+          </Button>
+        }
+      >
+        <p className="text-[11px] text-subtle">
+          Fictional sample bundle: <span className="font-mono text-muted-foreground">docs/examples/ghostprint-demo.json</span> (or .csv)
+        </p>
+      </EngineMasthead>
 
       {loadError ? (
         <ErrorState title="GHOSTPRINT data could not be loaded" message={loadError} onRetry={() => setTick((value) => value + 1)} />

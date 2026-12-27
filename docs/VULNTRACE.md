@@ -2,6 +2,8 @@
 
 VULNTRACE is the first implemented SURFACE engine (`engine id: vulntrace`, `version: 0.1.0`). It turns an uploaded npm dependency manifest into OSV-backed findings, evidence, dependency relationships, exposure chains and persistent risk assessments.
 
+A fictional sample manifest for a guided walkthrough lives at [`docs/examples/vulntrace-demo-package-lock.json`](examples/vulntrace-demo-package-lock.json) (lockfile v3 for a fictional service `checkout-api`). Uploading it in a normal workspace queries live OSV.dev for the pinned versions; automated tests and the SURFACE 1.1 visual QA capture use a local mock OSV server.
+
 Source: `apps/api/src/engines/vulntrace/` (`lockfile.ts`, `osv.ts`, `normalize.ts`, `cvss.ts`, `engine.ts`, `service.ts`). Shared and API tests: `apps/api/tests/lockfile.test.ts`, `osv.test.ts`, `osv.live.test.ts`, `cvss-normalize.test.ts`, `scan.test.ts`, `scan-security.test.ts`.
 
 ## 1. Supported input

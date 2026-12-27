@@ -1,5 +1,7 @@
 # SURFACE — Product Requirements
 
+> **Historical document note (SURFACE 1.1).** This PRD records P0–P4 requirements as delivered at the time and is kept for history. Changes since: the P0–P2 "Design system" page was removed in P5.1 (component specimens are documented in `docs/DESIGN_SYSTEM.md` and exercised by tests); P5 added the public landing page, Command Center, Exposure Narratives, Remediation Command Center, What-If Studio, Reports additions and split auth screens (see `docs/P5_SUBMISSION.md`); SURFACE 1.1 reworked the shell, navigation, design tokens, Command Center, engine mastheads, finding detail and graph styling (see `docs/JUDGE_GUIDE.md` and `artifacts/surface-1-1/visual-qa.md`). Database migrations now run 1–6 (`p5_remediation_notes` = 6). The Gemini explanation provider remains scaffolded server code only: there is no explanation endpoint, and UI/report text is deterministic.
+
 ## 1. Product vision
 
 SURFACE is a unified attack surface intelligence platform. It brings four specialized engines together behind one data model, one graph and one prioritization engine, so a security team can see how separate exposures connect into real risk.

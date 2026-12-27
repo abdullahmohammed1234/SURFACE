@@ -67,7 +67,7 @@ const REMEDIATION_STYLE: Record<RemediationStatus, { label: string; dot: string 
 export function StatusIndicator({ status, className }: { status: RemediationStatus; className?: string }) {
   const style = REMEDIATION_STYLE[status];
   return (
-    <span className={cn('inline-flex items-center gap-1.5 text-xs text-muted-foreground', className)} data-status={status}>
+    <span className={cn('inline-flex items-center gap-1.5 text-[11px] text-muted-foreground', className)} data-status={status}>
       <span className={cn('size-1.5 rounded-full', style.dot)} aria-hidden="true" />
       {style.label}
     </span>
@@ -90,15 +90,15 @@ export function ScanStatusBadge({ status, className }: { status: string; classNa
   const style = SCAN_STATUS_STYLE[status] ?? { label: status, tone: 'neutral' as Tone };
   const toneClass: Record<Tone, string> = {
     neutral: 'border-border-strong bg-surface-2 text-muted-foreground',
-    success: 'border-success/35 bg-success-soft text-[#6fe3ab]',
-    warning: 'border-warning/35 bg-warning-soft text-[#ffc56b]',
-    danger: 'border-danger/35 bg-danger-soft text-[#ff8a8e]',
-    info: 'border-info/35 bg-info-soft text-[#7fdcf0]',
+    success: 'border-success/40 bg-success-soft text-success-text',
+    warning: 'border-warning/40 bg-warning-soft text-warning-text',
+    danger: 'border-danger/40 bg-danger-soft text-danger-text',
+    info: 'border-info/40 bg-info-soft text-info-text',
   };
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]',
         toneClass[style.tone],
         className,
       )}
@@ -121,8 +121,8 @@ const TONE_DOT: Record<Tone, string> = {
 /** Generic dot + label indicator, for example live API status. */
 export function ToneIndicator({ tone, label, className }: { tone: Tone; label: string; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-1.5 text-xs text-muted-foreground', className)}>
-      <span className={cn('relative flex size-2', tone === 'success' ? '' : '')} aria-hidden="true">
+    <span className={cn('inline-flex items-center gap-1.5 text-[11px] text-muted-foreground', className)}>
+      <span className={cn('relative flex size-2')} aria-hidden="true">
         <span className={cn('absolute inline-flex size-2 rounded-full opacity-40', TONE_DOT[tone], tone === 'success' && 'animate-ping')} />
         <span className={cn('relative inline-flex size-2 rounded-full', TONE_DOT[tone])} />
       </span>

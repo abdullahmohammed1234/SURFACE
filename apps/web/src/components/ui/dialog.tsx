@@ -14,7 +14,7 @@ export const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn('fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-in', className)}
+    className={cn('dialog-overlay fixed inset-0 z-50 bg-black/70 backdrop-blur-[3px]', className)}
     {...props}
   />
 ));
@@ -29,13 +29,13 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 grid-cols-1 gap-4 rounded-xl border border-border-strong bg-card p-6 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.9)]',
+        'dialog-content fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 grid-cols-1 gap-4 rounded-xl border border-border-strong bg-card p-6 shadow-float',
         className,
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-3 top-3 rounded-md border border-border-strong bg-surface-2 p-1.5 text-[#c2c9d4] transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <DialogPrimitive.Close className="absolute right-3 top-3 rounded-md border border-border-strong bg-surface-2 p-1.5 text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <X className="size-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
@@ -56,7 +56,7 @@ export const DialogTitle = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >(({ className, ...props }, ref) => (
-  <DialogPrimitive.Title ref={ref} className={cn('text-base font-semibold tracking-[-0.01em] text-foreground', className)} {...props} />
+  <DialogPrimitive.Title ref={ref} className={cn('font-display text-lg font-medium leading-snug tracking-[-0.015em] text-foreground', className)} {...props} />
 ));
 DialogTitle.displayName = 'DialogTitle';
 

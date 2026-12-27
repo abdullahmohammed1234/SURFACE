@@ -458,8 +458,8 @@ export function IntelligenceGraphPage() {
                   </ul>
                 )}
                 <Alert variant="info" title="How to read this view">
-                  Solid green edges are verified facts of the stored data (for example a role assignment, a dependency from a lockfile or a
-                  relationship explicitly declared in an imported ATTACKMAP model). Dashed cyan edges are inferred. Hypothesis edges are dotted amber.
+                  Solid sage edges are verified facts of the stored data (for example a role assignment, a dependency from a lockfile or a
+                  relationship explicitly declared in an imported ATTACKMAP model). Dashed blue edges are inferred. Hypothesis edges are dotted amber.
                   Exposure chains in the Exposure Center are connected components or dependency paths over stored relationships, excluding ATTACKMAP
                   imported edges and attack_path findings. Potential attack paths are ranked separately on the ATTACKMAP page.
                 </Alert>

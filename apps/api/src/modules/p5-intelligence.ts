@@ -564,7 +564,8 @@ export function buildNarratives(db: Db, core: SurfaceIntelligenceCore, orgId: st
     const confidence = Math.round(((path.confidence + supporting.reduce((acc, f) => acc + (assessments.get(f.id)?.confidence ?? f.confidence), 0) / Math.max(supporting.length, 1)) / 2) * 100) / 100;
     const n = emptyNarrative(`narrative:path:${path.pathId}`, 'attack_path');
     n.title = `Potential path: ${path.title}`;
-    n.summary = `ATTACKMAP models a ${path.status} potential path from ${path.entry.label ?? path.entry.id} to ${path.destination.label ?? path.destination.id}. The path depends on ${supporting.length} stored finding(s) across ${engines.map((e) => ENGINE_INFO[e].name).join(', ')}. This is a potential path, not a confirmed attack or proof of compromise.`;
+    const pathKind = path.status === 'potential' ? 'a potential path' : path.status === 'incomplete' ? 'an incomplete potential path' : `a ${path.status} potential path`;
+    n.summary = `ATTACKMAP models ${pathKind} from ${path.entry.label ?? path.entry.id} to ${path.destination.label ?? path.destination.id}. The path depends on ${supporting.length} stored finding(s) across ${engines.map((e) => ENGINE_INFO[e].name).join(', ')}. This is a potential path, not a confirmed attack or proof of compromise.`;
     n.engines = engines;
     n.assets = pathAssetIds.filter((id) => assetById.has(id)).map((id) => ({ id, name: assetById.get(id)!.name, criticality: assetById.get(id)!.criticality, route: 'attackmap' }));
     n.findings = supporting.map(findingView);

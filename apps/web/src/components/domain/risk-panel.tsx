@@ -49,8 +49,8 @@ export function RiskPanel({ assessment, previousScore, title = 'Risk assessment'
                   delta === 0
                     ? 'border-border bg-surface-2 text-muted-foreground'
                     : delta > 0
-                      ? 'border-danger/35 bg-danger-soft text-[#ff8a8e]'
-                      : 'border-success/35 bg-success-soft text-[#6fe3ab]',
+                      ? 'border-danger/35 bg-danger-soft text-danger-text'
+                      : 'border-success/35 bg-success-soft text-success-text',
                 )}
                 title="Comparison with the previous stored assessment for this subject"
               >
@@ -79,7 +79,7 @@ export function RiskPanel({ assessment, previousScore, title = 'Risk assessment'
               <span
                 className={cn(
                   'tabular shrink-0 rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[11px]',
-                  factor.kind === 'multiplicative' ? 'text-info' : factor.value < 0 ? 'text-[#ffb18c]' : 'text-muted-foreground',
+                  factor.kind === 'multiplicative' ? 'text-info' : factor.value < 0 ? 'text-severity-high' : 'text-muted-foreground',
                 )}
               >
                 {factor.kind === 'multiplicative' ? `×${factor.value}` : factor.kind === 'cap' ? 'cap' : factor.value > 0 ? `+${factor.value}` : factor.value}
@@ -99,9 +99,9 @@ export function RiskPanel({ assessment, previousScore, title = 'Risk assessment'
                     className={cn(
                       'tabular mt-px inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded border px-1 font-mono text-[10px]',
                       step.operation === 'add' && step.value < 0
-                        ? 'border-warning/35 bg-warning-soft text-[#ffc56b]'
+                        ? 'border-warning/35 bg-warning-soft text-warning-text'
                         : step.operation === 'multiply'
-                          ? 'border-info/35 bg-info-soft text-[#7fdcf0]'
+                          ? 'border-info/35 bg-info-soft text-info-text'
                           : 'border-border bg-surface-3 text-muted-foreground',
                     )}
                     title={STEP_SYMBOL[step.operation]}

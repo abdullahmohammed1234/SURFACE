@@ -281,6 +281,32 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
               </p>
             </DialogHeader>
 
+            {/* At a glance: the four concepts stay separate. */}
+            <dl className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4" data-testid="finding-glance">
+              <div className="bg-surface-2/70 px-3 py-2.5">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-subtle">Severity (impact)</dt>
+                <dd className="mt-1.5 text-[12px] font-medium text-foreground">{titleCase(finding.severity)}</dd>
+              </div>
+              <div className="bg-surface-2/70 px-3 py-2.5">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-subtle">Verification</dt>
+                <dd className="mt-1.5 text-[12px] font-medium text-foreground">{titleCase(finding.verification)}</dd>
+              </div>
+              <div className="bg-surface-2/70 px-3 py-2.5">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-subtle">Confidence (evidence)</dt>
+                <dd className="tabular mt-1.5 font-mono text-[12px] font-medium text-foreground">{Math.round(finding.confidence * 100)}%</dd>
+              </div>
+              <div className="bg-surface-2/70 px-3 py-2.5">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-subtle">Risk priority</dt>
+                <dd className="tabular mt-1.5 font-mono text-[12px] font-medium text-foreground">
+                  {detail.assessment ? `${detail.assessment.score} / 100` : 'Not active'}
+                </dd>
+              </div>
+            </dl>
+            <p className="-mt-2 text-[11px] leading-relaxed text-subtle">
+              Severity, verification, confidence and risk priority are separate concepts. Confidence never changes the score, and the score ranks
+              remediation priority — it is not a probability of compromise.
+            </p>
+
             {/* Triage */}
             <section className="flex flex-col gap-2 rounded-lg border border-border bg-surface-2/40 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -313,12 +339,12 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
 
             {/* 1. Why this finding exists */}
             <section className="flex flex-col gap-3">
-              <SectionHeading icon={<ShieldAlert aria-hidden="true" />} title="Why this finding exists" />
+              <SectionHeading index="01" icon={<ShieldAlert aria-hidden="true" />} title="Why this finding exists" />
               <div className="flex min-w-0 flex-col gap-3 break-words rounded-lg border border-border bg-card p-4 text-[13px]">
                 {isGhostprint ? (
                   <>
                     <p className="leading-relaxed text-muted-foreground">
-                      <span className="font-medium text-foreground">GHOSTPRINT</span> inferred this exposure from an authorized imported observation with rule{' '}
+                      <span className="font-medium text-engine-ghostprint">GHOSTPRINT</span> inferred this exposure from an authorized imported observation with rule{' '}
                       <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">{details.rule?.code ?? 'unknown'}</code>{' '}
                       ({details.rule?.name ?? 'GHOSTPRINT rule'}) under ruleset{' '}
                       <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">{details.rulesVersion ?? 'ghostprint-rules-0.1'}</code>.
@@ -373,7 +399,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
                 ) : isAttackPath ? (
                   <>
                     <p className="leading-relaxed text-muted-foreground">
-                      <span className="font-medium text-foreground">ATTACKMAP</span> modeled this as a potential attack path with path rules{' '}
+                      <span className="font-medium text-engine-attackmap">ATTACKMAP</span> modeled this as a potential attack path with path rules{' '}
                       <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground">{details.pathRulesVersion ?? 'attackmap-paths-0.1'}</code>{' '}
                       from the imported infrastructure model and linked findings. It was collected {formatDateTime(finding.source.collectedAt)}.
                     </p>
@@ -467,7 +493,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
                 ) : isPrivilege ? (
                   <>
                     <p className="leading-relaxed text-muted-foreground">
-                      <span className="font-medium text-foreground">PRIVILEGE</span> evaluated the uploaded access snapshot with rule{' '}
+                      <span className="font-medium text-engine-privilege">PRIVILEGE</span> evaluated the uploaded access snapshot with rule{' '}
                       <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground [overflow-wrap:anywhere]">
                         {details.rule?.code ?? 'unknown'}
                       </code>{' '}
@@ -507,7 +533,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
                 ) : (
                   <>
                     <p className="leading-relaxed text-muted-foreground">
-                      <span className="font-medium text-foreground">VULNTRACE</span> matched{' '}
+                      <span className="font-medium text-engine-vulntrace">VULNTRACE</span> matched{' '}
                   <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[12px] text-foreground [overflow-wrap:anywhere]">
                     {pkg ? `${pkg.name}@${pkg.version}` : 'the affected package'}
                   </code>{' '}
@@ -581,7 +607,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
 
             {/* 2. Risk assessment */}
             <section className="flex flex-col gap-3">
-              <SectionHeading icon={<Calculator aria-hidden="true" />} title="Why this priority" />
+              <SectionHeading index="02" icon={<Calculator aria-hidden="true" />} title="Why this priority" />
               {detail.assessment ? (
                 <>
                   <RiskPanel assessment={detail.assessment} previousScore={detail.assessment.previousScore} title="Risk assessment (finding)" />
@@ -601,7 +627,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
 
             {/* 3. Connected entities */}
             <section className="flex flex-col gap-3">
-              <SectionHeading icon={<GitBranch aria-hidden="true" />} title="Connected entities" />
+              <SectionHeading index="03" icon={<GitBranch aria-hidden="true" />} title="Connected entities" />
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg border border-border bg-card p-4 text-[13px]">
                   <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-subtle">
@@ -740,7 +766,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
 
             {/* 4. Remediation guidance */}
             <section className="flex flex-col gap-3">
-              <SectionHeading icon={<Wrench aria-hidden="true" />} title="Recommended remediation" />
+              <SectionHeading index="04" icon={<Wrench aria-hidden="true" />} title="Recommended remediation" />
               <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 text-[13px]">
                 {isAttackPath ? (
                   <>
@@ -833,7 +859,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
             {/* 5. What-if simulation (VULNTRACE package findings only) */}
             {!isPrivilege && !isAttackPath && !isGhostprint ? (
             <section className="flex flex-col gap-3">
-              <SectionHeading icon={<Sparkles aria-hidden="true" />} title="Simulate remediation (what-if)" />
+              <SectionHeading index="05" icon={<Sparkles aria-hidden="true" />} title="Simulate remediation (what-if)" />
               <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border-strong bg-surface-2/40 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="max-w-md text-[12px] leading-relaxed text-muted-foreground">
@@ -908,7 +934,7 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
 
             {/* 6. Evidence */}
             <section className="flex flex-col gap-3">
-              <SectionHeading icon={<FileText aria-hidden="true" />} title={`Supporting evidence (${detail.evidence.length})`} />
+              <SectionHeading index="06" icon={<FileText aria-hidden="true" />} title={`Supporting evidence (${detail.evidence.length})`} />
               <EvidencePanel evidence={detail.evidence} />
             </section>
 
@@ -935,12 +961,15 @@ export function FindingDetailDrawer({ findingId, onClose, onChanged, canTriage =
   );
 }
 
-function SectionHeading({ icon, title }: { icon: React.ReactNode; title: string }) {
+function SectionHeading({ icon, title, index }: { icon: React.ReactNode; title: string; index?: string }) {
   return (
-    <h3 className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.1em] text-subtle [&_svg]:size-3.5">
-      {icon}
-      {title}
-    </h3>
+    <div className="flex items-center gap-2 border-b border-rule pb-2">
+      {index ? <span aria-hidden="true" className="tabular font-mono text-[10px] font-medium text-primary">{index}</span> : null}
+      <h3 className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground [&_svg]:size-3.5 [&_svg]:text-primary">
+        {icon}
+        {title}
+      </h3>
+    </div>
   );
 }
 

@@ -1,0 +1,188 @@
+{
+  "seededAt": "2026-12-27T04:12:36.587Z",
+  "organization": "Northstar Labs",
+  "note": "Seeded through real API endpoints into SQLite. VULNTRACE advisory responses came from the local mock OSV server (e2e/mock-osv-server.mjs), not live OSV.dev.",
+  "scanIds": {
+    "vulntrace": "scn_48e23743-0771-4165-bcbc-150be0927e91",
+    "privilege": "scn_640dfc2c-9c6a-40e5-a824-d06c25cf3eb4",
+    "attackmap": "scn_4fa033be-17b7-4d2d-a9f7-aad9dece65b6",
+    "ghostprint": "scn_12308045-8f01-4107-a81d-562a8347f8b8"
+  },
+  "overview": {
+    "metrics": {
+      "assets": 7,
+      "scans": 4,
+      "packagesAnalyzed": 5,
+      "packagesInLatestScan": 0,
+      "vulnerablePackages": 4,
+      "findingsOpen": 35,
+      "findingsVerified": 4,
+      "findingsInferred": 29,
+      "usersInAccessModel": 4,
+      "rolesInAccessModel": 4,
+      "ghostprintObservations": 12,
+      "ghostprintDomains": 2,
+      "ghostprintFindingsOpen": 11,
+      "findingsResolved": 0,
+      "findingsTotal": 35,
+      "chains": 7,
+      "assessments": 67
+    },
+    "openByEngine": {
+      "ghostprint": 11,
+      "attackmap": 7,
+      "privilege": 13,
+      "vulntrace": 4
+    },
+    "openByVerification": {
+      "inferred": 29,
+      "hypothetical": 2,
+      "verified": 4
+    }
+  },
+  "findingsTotal": 35,
+  "firstNarrative": {
+    "title": "Potential path: Customer Portal → Wildcard Admin",
+    "engines": [
+      "attackmap",
+      "privilege"
+    ],
+    "steps": [
+      {
+        "title": "1. Customer Portal",
+        "detail": "asset → next edge: trusts (verified).",
+        "engine": null,
+        "evidenceIds": [
+          "evd_030b971c-7da4-4e72-8e90-1862dd6bf2fc"
+        ],
+        "verification": "verified"
+      },
+      {
+        "title": "2. Carol Ops",
+        "detail": "identity → next edge: member_of (verified).",
+        "engine": null,
+        "evidenceIds": [
+          "evd_9cecf9d4-59f3-482e-bb22-eaab482a338a"
+        ],
+        "verification": "verified"
+      },
+      {
+        "title": "3. Wildcard Admin",
+        "detail": "role — path destination.",
+        "engine": null,
+        "evidenceIds": [],
+        "verification": "inferred"
+      },
+      {
+        "title": "PRIVILEGE: Disabled identity \"Legacy Sync\" still holds 3 permissions",
+        "detail": "Supporting finding for this potential path. The imported snapshot marks \"u_svc_old\" as disabled, but 1 assignment row(s) still give it 3 permission(s) through 1 role(s): audit:delete, billing:*, iam:write. The assignments and status come from the uploaded file. Removing access is inferred as the least-privilege action; confirm the status in the source system first.\n\nRule: Disabled identity still holds access (disabled_identity_access).\nRecommendation: Remove the role assignment(s) from disabled identity \"Legacy Sync\" or confirm its status in the source system. Re-import the snapshot after the change.",
+        "engine": "privilege",
+        "evidenceIds": [
+          "evd_9cecf9d4-59f3-482e-bb22-eaab482a338a",
+          "evd_d81d6cb1-3d7a-43ab-a336-07b6deed5218"
+        ],
+        "verification": "inferred"
+      },
+      {
+        "title": "PRIVILEGE: Identity \"Legacy Sync\" holds conflicting duties: access administration and audit-log deletion",
+        "detail": "Supporting finding for this potential path. Identity \"Legacy Sync\" (u_svc_old) holds access administration through \"iam:write\" via role \"Wildcard Admin\" and audit-log deletion through \"audit:delete\" via role \"Wildcard Admin\". SURFACE classifies the pair \"access administration and audit-log deletion\" as a segregation-of-duties conflict. This is an inferred risk from recorded assignments; confirm the conflict with the policy owner.\n\nRule: Segregation-of-duties conflict (sod_conflict).\nRecommendation: Split duties so identity \"Legacy Sync\" does not hold both access administration and audit-log deletion. Move one duty to a different identity or role, and confirm the change with the policy owner.",
+        "engine": "privilege",
+        "evidenceIds": [
+          "evd_9cecf9d4-59f3-482e-bb22-eaab482a338a",
+          "evd_dab14f42-d1c7-4a94-8b60-25ffa66967c1"
+        ],
+        "verification": "inferred"
+      },
+      {
+        "title": "PRIVILEGE: Role \"Wildcard Admin\" grants sensitive permission \"iam:write\"",
+        "detail": "Supporting finding for this potential path. Role \"Wildcard Admin\" (r_admin) grants \"iam:write\" because resource \"iam\" is sensitive and action \"write\" can change or disclose it. The role is assigned to 2 identities (u_carol, u_svc_old). The match is inferred from the recorded grant; confirm whether every holder needs it.\n\nRule: Sensitive or destructive permission (sensitive_permission).\nRecommendation: Confirm that every holder of role \"Wildcard Admin\" needs \"iam:write\". If not, remove the permission from the role or split it into a narrower role.",
+        "engine": "privilege",
+        "evidenceIds": [
+          "evd_9cecf9d4-59f3-482e-bb22-eaab482a338a",
+          "evd_c6e49fba-2f23-44e4-9e12-674755368e03"
+        ],
+        "verification": "inferred"
+      },
+      {
+        "title": "PRIVILEGE: Identity \"Legacy Sync\" holds conflicting duties: payment initiation and payment approval",
+        "detail": "Supporting finding for this potential path. Identity \"Legacy Sync\" (u_svc_old) holds payment initiation through \"billing:*\" via role \"Wildcard Admin\" and payment approval through \"billing:*\" via role \"Wildcard Admin\". SURFACE classifies the pair \"payment initiation and payment approval\" as a segregation-of-duties conflict. This is an inferred risk from recorded assignments; confirm the conflict with the policy owner.\n\nRule: Segregation-of-duties conflict (sod_conflict).\nRecommendation: Split duties so identity \"Legacy Sync\" does not hold both payment initiation and payment approval. Move one duty to a different identity or role, and confirm the change with the policy owner.",
+        "engine": "privilege",
+        "evidenceIds": [
+          "evd_8b134e68-b80b-4ec3-b981-5fbce9469cf3",
+          "evd_9cecf9d4-59f3-482e-bb22-eaab482a338a"
+        ],
+        "verification": "inferred"
+      },
+      {
+        "title": "PRIVILEGE: Identity \"Carol Ops\" holds conflicting duties: access administration and audit-log deletion",
+        "detail": "Supporting finding for this potential path. Identity \"Carol Ops\" (u_carol) holds access administration through \"iam:write\" via role \"Wildcard Admin\" and audit-log deletion through \"audit:delete\" via role \"Wildcard Admin\". SURFACE classifies the pair \"access administration and audit-log deletion\" as a segregation-of-duties conflict. This is an inferred risk from recorded assignments; confirm the conflict with the policy owner.\n\nRule: Segregation-of-duties conflict (sod_conflict).\nRecommendation: Split duties so identity \"Carol Ops\" does not hold both access administration and audit-log deletion. Move one duty to a different identity or role, and confirm the change with the policy owner.",
+        "engine": "privilege",
+        "evidenceIds": [
+          "evd_9cecf9d4-59f3-482e-bb22-eaab482a338a",
+          "evd_e04c0103-a2e1-4dc7-8a71-339e06384ad2"
+        ],
+        "verification": "inferred"
+      },
+      {
+        "title": "PRIVILEGE: Identity \"Carol Ops\" holds conflicting duties: payment initiation and payment approval",
+        "detail": "Supporting finding for this potential path. Identity \"Carol Ops\" (u_carol) holds payment initiation through \"billing:*\" via role \"Wildcard Admin\" and payment approval through \"billing:*\" via role \"Wildcard Admin\". SURFACE classifies the pair \"payment initiation and payment approval\" as a segregation-of-duties conflict. This is an inferred risk from recorded assignments; confirm the conflict with the policy owner.\n\nRule: Segregation-of-duties conflict (sod_conflict).\nRecommendation: Split duties so identity \"Carol Ops\" does not hold both payment initiation and payment approval. Move one duty to a different identity or role, and confirm the change with the policy owner.",
+        "engine": "privilege",
+        "evidenceIds": [
+          "evd_53e3a487-498c-4b42-b614-4688f2831556",
+          "evd_9cecf9d4-59f3-482e-bb22-eaab482a338a"
+        ],
+        "verification": "inferred"
+      }
+    ],
+    "known": [
+      "Modeled path \"Customer Portal → Wildcard Admin\" (exposed_to_privilege, status potential) from Customer Portal to Wildcard Admin.",
+      "2 relationship step(s), 6 supporting finding(s), risk score 58.",
+      "Edges are verified=2, inferred=0, hypothetical=0."
+    ],
+    "basis": null
+  },
+  "priorityRows": 42,
+  "narrativesCount": 5,
+  "narratives": [
+    {
+      "title": "Potential path: Customer Portal → Wildcard Admin",
+      "engines": [
+        "attackmap",
+        "privilege"
+      ],
+      "verification": "inferred"
+    },
+    {
+      "title": "Potential path: Alice Admin → Payments Operator",
+      "engines": [
+        "attackmap",
+        "privilege"
+      ],
+      "verification": "inferred"
+    },
+    {
+      "title": "Potential path: Alice Admin → Payments Approver",
+      "engines": [
+        "attackmap",
+        "privilege"
+      ],
+      "verification": "inferred"
+    },
+    {
+      "title": "Potential path: Carol Ops → Wildcard Admin",
+      "engines": [
+        "attackmap",
+        "privilege"
+      ],
+      "verification": "inferred"
+    },
+    {
+      "title": "Potential path: Legacy Sync → Wildcard Admin",
+      "engines": [
+        "attackmap",
+        "privilege"
+      ],
+      "verification": "inferred"
+    }
+  ]
+}

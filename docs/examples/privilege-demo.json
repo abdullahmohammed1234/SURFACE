@@ -1,0 +1,31 @@
+{
+  "reference_date": "2026-06-30",
+  "asset_name": "checkout-api",
+  "users": [
+    { "id": "u_alice", "name": "Alice Admin", "email": "Alice@Example.com", "type": "human", "department": "Finance", "status": "active" },
+    { "id": "u_bob", "name": "Bob Builder", "email": "bob@example.com", "type": "human", "status": "active" },
+    { "id": "u_svc_old", "name": "Legacy Sync", "type": "service", "status": "disabled" },
+    { "id": "u_carol", "name": "Carol Ops", "email": "carol@example.com", "type": "human", "status": "active" }
+  ],
+  "permissions": [
+    { "id": "p_pay_create", "key": "Payments:Create" },
+    { "id": "p_pay_approve", "key": "payments:approve" },
+    { "id": "p_wild", "key": "billing:*" },
+    { "id": "p_iam_write", "key": "iam:write" },
+    { "id": "p_audit_delete", "key": "audit:delete" },
+    { "id": "p_read", "key": "billing:read" },
+    { "id": "p_role_read", "key": "roles:read" }
+  ],
+  "roles": [
+    { "id": "r_operator", "name": "Payments Operator", "permissions": ["p_pay_create", "p_read"], "last_used_at": "2026-06-01" },
+    { "id": "r_approver", "name": "Payments Approver", "permissions": ["p_pay_approve"] },
+    { "id": "r_admin", "name": "Wildcard Admin", "permissions": ["p_wild", "p_iam_write", "p_audit_delete"], "last_used_at": "2025-01-01" },
+    { "id": "r_unused", "name": "Legacy Unassigned", "permissions": ["p_role_read"] }
+  ],
+  "assignments": [
+    { "id": "a_1", "user": "u_alice", "role": "r_operator" },
+    { "id": "a_2", "user": "u_alice", "role": "r_approver" },
+    { "id": "a_3", "user": "u_svc_old", "role": "r_admin" },
+    { "id": "a_4", "user": "u_carol", "role": "r_admin" }
+  ]
+}

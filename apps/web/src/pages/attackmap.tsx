@@ -23,6 +23,7 @@ import { Input, Select } from '@/components/ui/input';
 import { LoadingState, Spinner } from '@/components/ui/skeleton';
 import { EmptyState, ErrorState } from '@/components/ui/states';
 import { AuthPanel } from '@/components/domain/auth-panel';
+import { EngineMasthead } from '@/components/domain/engine-masthead';
 import { FindingDetailDrawer } from '@/components/domain/finding-detail';
 import { SeverityBadge } from '@/components/domain/severity-badge';
 import { ScanStatusBadge, VerificationBadge } from '@/components/domain/status-indicator';
@@ -344,29 +345,40 @@ export function AttackmapPage({ onSessionChange }: { onSessionChange: (signedIn:
     | { complete?: boolean; note?: string; unresolvedReferences?: Array<{ source?: string; destination?: string; reason?: string }>; skippedRelationships?: number; skippedServices?: number }
     | undefined;
   return (
-    <div className="flex min-w-0 flex-col gap-5" data-testid="attackmap-page">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Workspace: <span className="text-foreground">{session.me.organization.name}</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Engine: <span className="font-mono text-foreground">attackmap</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Source: <span className="text-foreground">uploaded model · no scanning</span>
-          </span>
-          {model ? (
-            <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-              Path rules <span className="font-mono text-foreground">{model.rules.pathRulesVersion}</span>
+    <div className="flex min-w-0 flex-col gap-6" data-testid="attackmap-page">
+      <EngineMasthead
+        engine="attackmap"
+        description="Import an authorized JSON or CSV infrastructure model with assets, services and explicit relationships. ATTACKMAP analyzes bounded potential paths and explains every transition with provenance, evidence, missing conditions and assumptions. It never scans a network."
+        meta={
+          <>
+            <span>
+              Workspace <span className="text-foreground">{session.me.organization.name}</span>
             </span>
-          ) : null}
-        </div>
-        <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={loading}>
-          <RefreshCw className={cn(loading && 'animate-spin')} aria-hidden="true" />
-          Refresh
-        </Button>
-      </div>
+            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span>
+              Source <span className="text-foreground">uploaded model · no scanning</span>
+            </span>
+            {model ? (
+              <>
+                <span className="text-border-strong" aria-hidden="true">/</span>
+                <span>
+                  Path rules <span className="font-mono text-foreground">{model.rules.pathRulesVersion}</span>
+                </span>
+              </>
+            ) : null}
+          </>
+        }
+        action={
+          <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={loading}>
+            <RefreshCw className={cn(loading && 'animate-spin')} aria-hidden="true" />
+            Refresh
+          </Button>
+        }
+      >
+        <p className="text-[11px] text-subtle">
+          Fictional sample model: <span className="font-mono text-muted-foreground">docs/examples/attackmap-model.json</span> (or .csv)
+        </p>
+      </EngineMasthead>
 
       {loadError ? <Alert variant="danger" title="ATTACKMAP data could not be loaded">{loadError}</Alert> : null}
 
@@ -613,9 +625,9 @@ export function AttackmapPage({ onSessionChange }: { onSessionChange: (signedIn:
           <div className="flex min-w-0 flex-col gap-1">
             <CardTitle className="text-base">Infrastructure map</CardTitle>
             <CardDescription>
-              Entities and relationships stored for this workspace. Solid green edges are verified facts of the imported model or linked snapshot; dashed
-              cyan are inferred; dotted amber are hypothetical. Imported relationships are declared facts of the authorized model, not live-verified
-              observations.
+              Entities and relationships stored for this workspace. Solid sage edges are verified facts of the imported model or linked snapshot; dashed
+              blue edges are inferred; dotted amber edges are hypothetical. Imported relationships are declared facts of the authorized model, not
+              live-verified observations.
             </CardDescription>
           </div>
           {model?.latestImport ? (

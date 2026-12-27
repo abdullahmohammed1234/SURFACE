@@ -20,6 +20,7 @@ import { LoadingState, Spinner } from '@/components/ui/skeleton';
 import { EmptyState, ErrorState } from '@/components/ui/states';
 import { AuthPanel } from '@/components/domain/auth-panel';
 import { FindingCard } from '@/components/domain/finding-card';
+import { EngineMasthead } from '@/components/domain/engine-masthead';
 import { FindingDetailDrawer } from '@/components/domain/finding-detail';
 import { ScanStatusBadge } from '@/components/domain/status-indicator';
 import { apiFetch, ApiError } from '@/lib/api';
@@ -250,29 +251,40 @@ export function PrivilegePage({ onSessionChange }: { onSessionChange: (signedIn:
   const hasSnapshot = Boolean(counts && counts.users + counts.roles + counts.permissions + counts.assignments > 0);
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Workspace: <span className="text-foreground">{session.me.organization.name}</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Engine: <span className="font-mono text-foreground">privilege</span>
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-            Source: <span className="text-foreground">uploaded snapshot · no live IdP</span>
-          </span>
-          {model ? (
-            <span className="rounded-md border border-border-strong bg-surface-2 px-2 py-1">
-              Rules <span className="font-mono text-foreground">{model.rules.version}</span>
+    <div className="flex flex-col gap-6">
+      <EngineMasthead
+        engine="privilege"
+        description="Upload a JSON bundle or a single CSV file with users, roles, permissions and assignments. Each import replaces the previous access snapshot for this workspace. SURFACE never connects to a live identity provider."
+        meta={
+          <>
+            <span>
+              Workspace <span className="text-foreground">{session.me.organization.name}</span>
             </span>
-          ) : null}
-        </div>
-        <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={loading}>
-          <RefreshCw className={cn(loading && 'animate-spin')} aria-hidden="true" />
-          Refresh
-        </Button>
-      </div>
+            <span className="text-border-strong" aria-hidden="true">/</span>
+            <span>
+              Source <span className="text-foreground">uploaded snapshot · no live IdP</span>
+            </span>
+            {model ? (
+              <>
+                <span className="text-border-strong" aria-hidden="true">/</span>
+                <span>
+                  Rules <span className="font-mono text-foreground">{model.rules.version}</span>
+                </span>
+              </>
+            ) : null}
+          </>
+        }
+        action={
+          <Button variant="secondary" size="sm" onClick={() => setTick((value) => value + 1)} disabled={loading}>
+            <RefreshCw className={cn(loading && 'animate-spin')} aria-hidden="true" />
+            Refresh
+          </Button>
+        }
+      >
+        <p className="text-[11px] text-subtle">
+          Fictional sample snapshot: <span className="font-mono text-muted-foreground">docs/examples/privilege-demo.json</span>
+        </p>
+      </EngineMasthead>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         {/* Upload */}

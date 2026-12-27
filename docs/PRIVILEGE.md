@@ -2,6 +2,8 @@
 
 PRIVILEGE is SURFACE's identity, access and permission intelligence engine. The P2 slice is deliberately scoped: it analyzes **authorized uploaded access snapshots** (JSON bundle or CSV) and never connects to a live identity provider, directory or cloud IAM API.
 
+A fictional sample snapshot lives at [`docs/examples/privilege-demo.json`](examples/privilege-demo.json) (asset name `checkout-api`, wildcard admin role, disabled service account, separation-of-duties conflicts). It is used by the judge walkthrough in [`docs/JUDGE_GUIDE.md`](JUDGE_GUIDE.md).
+
 | Item | Value |
 | --- | --- |
 | Engine id | `privilege` |

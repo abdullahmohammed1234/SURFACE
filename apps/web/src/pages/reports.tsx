@@ -183,13 +183,13 @@ export function ReportsPage() {
   );
 
   return (
-    <div className="flex flex-col gap-5" data-testid="report-page">
-      <Card className="surface-gradient">
-        <div className="flex flex-col gap-4 p-5 sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex min-w-0 flex-col gap-1.5">
-              <Badge variant="info" className="w-fit">Executive exposure report</Badge>
-              <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">{report.title}</h2>
+    <div className="flex flex-col gap-6 [&_[id^='report-']]:scroll-mt-24" data-testid="report-page">
+      <Card className="surface-gradient border-border-strong">
+        <div className="flex flex-col gap-4 p-5 sm:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-col gap-2">
+              <span className="section-overline">Reporting · board-ready record</span>
+              <h2 className="max-w-3xl text-balance font-display text-2xl font-medium leading-tight text-foreground sm:text-[32px]">{report.title}</h2>
               <p className="text-[12px] text-muted-foreground">
                 Generated {formatDateTime(report.generatedAt)} · model <span className="font-mono">{report.algorithmVersion ?? 'unknown'}</span> ·
                 workspace <span className="font-mono">{report.organizationId}</span>
@@ -231,6 +231,34 @@ export function ReportsPage() {
           )}
         </div>
       </Card>
+
+      <nav aria-label="Report sections" className="no-print flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-rule py-3 text-[11px]">
+        <span className="section-overline section-overline-quiet">Jump to</span>
+        {[
+          ['report-exec', 'Summary'],
+          ['report-dist', 'Distribution'],
+          ['report-coverage', 'Coverage'],
+          ['report-infrastructure', 'Infrastructure'],
+          ['report-ghostprint-heading', 'Digital exposure'],
+          ['report-priorities', 'Priorities'],
+          ['report-paths', 'Potential paths'],
+          ['report-simulation', 'Simulation'],
+          ['report-cross-engine', 'Cross-engine'],
+          ['report-evidence', 'Evidence'],
+          ['report-remediation', 'Remediation'],
+          ['report-methodology', 'Methodology'],
+          ['report-limitations', 'Limitations'],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => document.getElementById(id ?? '')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="link-rule text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
 
       {incompleteRuns.length > 0 ? (
         <Alert variant="warning" title={`${incompleteRuns.length} run(s) have incomplete coverage or errors`}>

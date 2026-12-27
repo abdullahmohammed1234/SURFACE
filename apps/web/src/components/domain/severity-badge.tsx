@@ -3,10 +3,10 @@ import type { Severity } from '@surface/shared';
 import { cn } from '@/lib/utils';
 
 const SEVERITY_STYLE: Record<Severity, { label: string; className: string; Icon: typeof Info }> = {
-  critical: { label: 'Critical', className: 'border-danger/50 bg-danger/15 text-[#ff9a9d]', Icon: OctagonAlert },
-  high: { label: 'High', className: 'border-[#ff7a45]/45 bg-[#ff7a45]/12 text-[#ffb18c]', Icon: ShieldAlert },
-  medium: { label: 'Medium', className: 'border-warning/40 bg-warning-soft text-[#ffc56b]', Icon: TriangleAlert },
-  low: { label: 'Low', className: 'border-info/35 bg-info-soft text-[#7fdcf0]', Icon: CircleAlert },
+  critical: { label: 'Critical', className: 'border-danger/50 bg-danger/15 text-danger-text', Icon: OctagonAlert },
+  high: { label: 'High', className: 'border-severity-high/50 bg-severity-high/12 text-severity-high', Icon: ShieldAlert },
+  medium: { label: 'Medium', className: 'border-warning/40 bg-warning-soft text-warning-text', Icon: TriangleAlert },
+  low: { label: 'Low', className: 'border-info/40 bg-info-soft text-info-text', Icon: CircleAlert },
   info: { label: 'Info', className: 'border-border-strong bg-surface-2 text-muted-foreground', Icon: Info },
 };
 
@@ -24,7 +24,7 @@ export function SeverityBadge({ severity, className, score }: SeverityBadgeProps
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]',
         style.className,
         className,
       )}
@@ -32,7 +32,7 @@ export function SeverityBadge({ severity, className, score }: SeverityBadgeProps
     >
       <Icon className="size-3" aria-hidden="true" />
       {style.label}
-      {typeof score === 'number' ? <span className="tabular font-mono text-[11px] opacity-80">{score}</span> : null}
+      {typeof score === 'number' ? <span className="tabular font-mono text-[10px] opacity-85">{score}</span> : null}
     </span>
   );
 }
@@ -42,7 +42,7 @@ export function severityAccent(severity: Severity): string {
     case 'critical':
       return 'before:bg-danger';
     case 'high':
-      return 'before:bg-[#ff7a45]';
+      return 'before:bg-severity-high';
     case 'medium':
       return 'before:bg-warning';
     case 'low':
